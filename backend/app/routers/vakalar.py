@@ -19,7 +19,8 @@ from .. import ayarlar as A
 from .. import config as C
 from .. import ood as OOD
 from .. import politika as P
-from ..auth import gecerli_kullanici, rol_gerekli
+from ..auth import belirtecten_kullanici, gecerli_kullanici, rol_gerekli
+from .. import guvenlik as GV
 from ..db import Kullanici, Oturum, SoruCevap, Vaka, oturum, simdi
 from ..denetim import kaydet
 from ..llm import girdi as G
@@ -144,11 +145,8 @@ def ayrinti(kod: str, _: Kullanici = Depends(gecerli_kullanici), s: Session = De
 
 @r.get("/{kod}/files/{rel:path}")
 def dosya_al(kod: str, rel: str, token: str | None = None, s: Session = Depends(oturum)):
-    # <img src> başlık gönderemez: belirteç sorgu parametresiyle de kabul edilir
-    try:
-        jwt.decode(token or "", C.JWT_GIZLI, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        raise HTTPException(401, "auth.required")
+    # <img src> başlık gönderemez: belirteç sorgu parametresiyle de kabul edilir (kullanıcı etkinliği de denetlenir)
+    belirtecten_kullanici(token or "", s)
     try:
         p = dosya.guvenli(kod, rel)
     except (PermissionError, ValueError):
@@ -207,6 +205,35 @@ def _isle(kod: str, yollar: list[Path], kullanici_id: int):
         s.close()
 
 
+def _sinirli_kopyala(f: UploadFile, hedef: Path) -> None:
+    """Dosyayı parça parça yazar; görüntü başına üst sınır aşılırsa yarıda keser (disk doldurma saldırısı)."""
+    sinir, n = C.MAKS_DOSYA_MB * 1024 * 1024, 0
+    with hedef.open("wb") as o:
+        while True:
+            parca = f.file.read(1024 * 1024)
+            if not parca:
+                break
+            n += len(parca)
+            if n > sinir:
+                raise HTTPException(413, "case.image_too_large")
+            o.write(parca)
+
+
+def _goruntu_denetle(p: Path) -> None:
+    """Gerçekten açılabilen bir görüntü mü ve piksel sayısı makul mü (sıkıştırma bombası)?"""
+    from PIL import Image
+    try:
+        with Image.open(p) as im:
+            g, y = im.size
+            if g * y > C.MAKS_PIKSEL:
+                raise HTTPException(413, "case.image_too_large")
+            im.verify()
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(400, "case.bad_image")
+
+
 @r.post("")
 async def yukle(dosyalar: list[UploadFile] = File(...), buyutme: str = Form("100x"), kaynak: str = Form("mikroskop"),
                 not_: str = Form("", alias="not"), k: Kullanici = Depends(rol_gerekli("lab", "hekim")),
@@ -220,17 +247,24 @@ async def yukle(dosyalar: list[UploadFile] = File(...), buyutme: str = Form("100
     from ..db import DenetimKaydi
     silinen = set(s.scalars(select(DenetimKaydi.vaka_kod).where(DenetimKaydi.eylem == "vaka_silindi")))   # silinen kodlar yeniden kullanılmaz
     kod = dosya.yeni_kod(set(s.scalars(select(Vaka.kod))) | {x for x in silinen if x})
+    if len(dosyalar) > C.MAKS_GORUNTU:
+        raise HTTPException(413, "case.too_many_images")
     d = dosya.vaka_yolu(kod) / "yuklenen"
     d.mkdir(parents=True, exist_ok=True)
     yollar = []
-    for f in dosyalar:
-        ad = Path(f.filename or "goruntu.jpg").name
-        if Path(ad).suffix.lower() not in (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp"):
-            continue
-        p = d / f"{len(yollar):03d}_{ad}"
-        with p.open("wb") as o:
-            shutil.copyfileobj(f.file, o)
-        yollar.append(p)
+    try:
+        for f in dosyalar:
+            ad = Path(f.filename or "goruntu.jpg").name
+            if Path(ad).suffix.lower() not in (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp"):
+                continue
+            ad = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in ad)[-80:]
+            p = d / f"{len(yollar):03d}_{ad}"
+            _sinirli_kopyala(f, p)
+            _goruntu_denetle(p)
+            yollar.append(p)
+    except HTTPException:
+        shutil.rmtree(dosya.vaka_yolu(kod), ignore_errors=True)
+        raise
     if not yollar:
         shutil.rmtree(dosya.vaka_yolu(kod), ignore_errors=True)
         raise HTTPException(400, "case.no_images")
@@ -246,10 +280,8 @@ async def yukle(dosyalar: list[UploadFile] = File(...), buyutme: str = Form("100
 
 @r.get("/{kod}/progress")
 async def ilerleme(kod: str, token: str):
-    try:
-        jwt.decode(token, C.JWT_GIZLI, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        raise HTTPException(401, "auth.required")
+    with Oturum() as s_:
+        belirtecten_kullanici(token, s_)
 
     async def akis():
         i = 0
@@ -297,8 +329,15 @@ def sohbet_temizle(kod: str, k: Kullanici = Depends(gecerli_kullanici), s: Sessi
     return {"silinen": n}
 
 
+def _soru_siniri(k: Kullanici) -> None:
+    """Bulut dil modeli kotası ve maliyeti için kullanıcı başına dakikada soru sınırı."""
+    GV.denetle(f"soru:{k.id}", C.SORU_SINIR, 60)
+    GV.SINIR.ekle(f"soru:{k.id}")
+
+
 @r.post("/{kod}/qa")
 def soru_sor(kod: str, q: Soru, k: Kullanici = Depends(gecerli_kullanici), s: Session = Depends(oturum)):
+    _soru_siniri(k)
     v = _vaka(s, kod)
     if not (v.veri or {}).get("tahmin"):
         raise HTTPException(409, "case.not_ready")
@@ -315,6 +354,7 @@ def soru_sor(kod: str, q: Soru, k: Kullanici = Depends(gecerli_kullanici), s: Se
 @r.post("/{kod}/qa/stream")
 def soru_sor_akis(kod: str, q: Soru, k: Kullanici = Depends(gecerli_kullanici), s: Session = Depends(oturum)):
     """Soru-cevap, Server-Sent Events: kartlar → taslak belirteçler → kontrol → doğrulanmış son cevap."""
+    _soru_siniri(k)
     from fastapi.responses import StreamingResponse
     from ..db import Oturum
     v = _vaka(s, kod)
@@ -349,6 +389,7 @@ def soru_sor_akis(kod: str, q: Soru, k: Kullanici = Depends(gecerli_kullanici), 
 @r.post("/{kod}/rehber/stream")
 def inceleme_rehberi(kod: str, k: Kullanici = Depends(gecerli_kullanici), s: Session = Depends(oturum)):
     """Vaka inceleme rehberi (ajan): Gemini araç çağırarak vakayı adım adım inceler; adımlar canlı akar."""
+    _soru_siniri(k)
     from fastapi.responses import StreamingResponse
     from ..db import Oturum
     from ..llm import ajan, gemini as GM
@@ -439,10 +480,7 @@ def incele(kod: str, i: Inceleme, k: Kullanici = Depends(rol_gerekli("hekim")), 
 @r.get("/{kod}/print", response_class=HTMLResponse)
 def yazdir(kod: str, token: str, lang: str = "tr", gomulu: bool = False, s: Session = Depends(oturum)):
     """Resmî rapor belgesi. İmzalı vakada kesin rapor; onay bekleyende filigranlı taslak (önizleme)."""
-    try:
-        yuk = jwt.decode(token, C.JWT_GIZLI, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        raise HTTPException(401, "auth.required")
+    yuk = {"sub": str(belirtecten_kullanici(token, s).id)}
     v = _vaka(s, kod)
     if v.durum not in ("onaylandi", "onay_bekliyor", "reddedildi") or not (v.veri or {}).get("tahmin"):
         raise HTTPException(409, "case.not_signed")
@@ -512,10 +550,7 @@ def hucre_haric(kod: str, g: Haric, k: Kullanici = Depends(rol_gerekli("lab", "h
 @r.get("/{kod}/fhir")
 def fhir(kod: str, token: str, s: Session = Depends(oturum)):
     """HL7 FHIR R4 Bundle (DiagnosticReport + Observation). Hasta kimliği yok; yalnız imzalı vakalar."""
-    try:
-        yuk = jwt.decode(token, C.JWT_GIZLI, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        raise HTTPException(401, "auth.required")
+    yuk = {"sub": str(belirtecten_kullanici(token, s).id)}
     v = _vaka(s, kod)
     if v.durum != "onaylandi":
         raise HTTPException(409, "case.not_signed")

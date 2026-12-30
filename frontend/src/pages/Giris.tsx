@@ -289,14 +289,15 @@ export function KayitSayfasi() {
   const nav = useNavigate();
   const [hata, setHata] = useState<unknown>(null);
   const [bekle, setBekle] = useState(false);
+  const [onay, setOnay] = useState(false);
   if (kullanici) return <Navigate to="/home" replace />;
   const gonder = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     setBekle(true); setHata(null);
     try {
-      await kayit({ ad: String(f.get("ad")), eposta: String(f.get("eposta")), sifre: String(f.get("sifre")), unvan: String(f.get("unvan") ?? "") });
-      nav("/home");
+      const bekliyor = await kayit({ ad: String(f.get("ad")), eposta: String(f.get("eposta")), sifre: String(f.get("sifre")), unvan: String(f.get("unvan") ?? "") });
+      if (bekliyor) setOnay(true); else nav("/home");
     } catch (x) { setHata(x); } finally { setBekle(false); }
   };
   return (
@@ -311,7 +312,8 @@ export function KayitSayfasi() {
         <SifreAlani etiket={t("auth.password")} name="sifre" autoComplete="new-password" required minLength={8} ipucu={t("auth.pwHint")} />
         <p className="note"><Ik ad="lock" />{t("auth.roleNote")}</p>
         <HataMetni hata={hata} />
-        <Dugme type="submit" yukleniyor={bekle} className="w">{t("auth.register")}</Dugme>
+        {onay && <p className="note" role="status"><Ik ad="lock" />{t("auth.pendingCreated")}</p>}
+        <Dugme type="submit" yukleniyor={bekle} disabled={onay} className="w">{t("auth.register")}</Dugme>
       </form>
     </FormSayfa>
   );

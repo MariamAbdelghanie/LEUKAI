@@ -7,7 +7,7 @@ interface Ctx {
   kullanici: Kullanici | null;
   hazir: boolean;
   giris: (eposta: string, sifre: string) => Promise<void>;
-  kayit: (v: { ad: string; eposta: string; sifre: string; unvan?: string }) => Promise<void>;
+  kayit: (v: { ad: string; eposta: string; sifre: string; unvan?: string }) => Promise<boolean>;   // true: yönetici onayı bekliyor
   cikis: () => void;
   guncelle: (k: Kullanici) => void;
 }
@@ -34,7 +34,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const deger = useMemo<Ctx>(() => ({
     kullanici, hazir, cikis, guncelle: setK,
     giris: async (eposta, sifre) => oturumAc(await api("/api/auth/login", { method: "POST", json: { eposta, sifre } })),
-    kayit: async (v) => oturumAc(await api("/api/auth/register", { method: "POST", json: { ...v, dil: i18n.language } })),
+    kayit: async (v) => {
+      const r = await api<{ token?: string; kullanici?: Kullanici; bekliyor?: boolean }>("/api/auth/register", { method: "POST", json: { ...v, dil: i18n.language } });
+      if (r.bekliyor || !r.token || !r.kullanici) return true;
+      oturumAc({ token: r.token, kullanici: r.kullanici });
+      return false;
+    },
   }), [kullanici, hazir, cikis]);
 
   return <AuthCtx.Provider value={deger}>{children}</AuthCtx.Provider>;

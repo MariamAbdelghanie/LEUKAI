@@ -118,7 +118,7 @@ def denetim_dogrula(_: Kullanici = Depends(rol_gerekli("yonetici")), s: Session 
 
 
 @r.get("/health")
-def saglik():
+def saglik(_: Kullanici = Depends(rol_gerekli("yonetici"))):
     return {"veritabani": "postgresql+pgvector" if PG else "sqlite (test)", "canli_mod": canli_mod(),
             "dil_modeli": {"model": C.LLM_MODEL or None, "erisilebilir": ollama.erisilebilir()},
             "gomme_modeli": gomme.model_adi(),

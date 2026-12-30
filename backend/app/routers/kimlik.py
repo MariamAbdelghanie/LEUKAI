@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """/api/auth — kayıt, giriş, profil."""
 from __future__ import annotations
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 EPOSTA = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
@@ -11,6 +11,7 @@ from .. import config as C
 from ..auth import belirtec, dogrula, gecerli_kullanici, ozetle
 from ..db import Kullanici, oturum
 from ..denetim import kaydet
+from .. import guvenlik as GV
 
 r = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -34,29 +35,43 @@ class Giris(BaseModel):
 
 
 @r.post("/register")
-def kayit(g: Kayit, s: Session = Depends(oturum)):
+def kayit(g: Kayit, istek: Request, s: Session = Depends(oturum)):
     if not C.KAYIT_ACIK:
         raise HTTPException(403, "auth.registration_closed")
+    ip = GV.istemci_ip(istek)
+    GV.denetle(f"kayit:{ip}", C.KAYIT_IP_SINIR, 3600)
+    GV.SINIR.ekle(f"kayit:{ip}")
     e = g.eposta.lower()
     if s.scalar(select(Kullanici).where(func.lower(Kullanici.eposta) == e)):
         raise HTTPException(409, "auth.email_taken")
     ilk = s.scalar(select(func.count(Kullanici.id))) == 0
+    # ilk kullanıcı (sistemde hiç hesap yoksa) yönetici olur; sonrakiler laboratuvar rolüyle ve
+    # KAYIT_ONAY açıksa yönetici etkinleştirene kadar pasif açılır
+    bekle = (not ilk) and C.KAYIT_ONAY
     k = Kullanici(ad=g.ad.strip(), eposta=e, sifre_ozeti=ozetle(g.sifre), unvan=g.unvan.strip(), dil=g.dil,
-                  rol="yonetici" if ilk else "lab")          # ilk kullanıcı yönetici olur; sonrakiler laboratuvar
+                  rol="yonetici" if ilk else "lab", aktif=not bekle)
     s.add(k)
     s.commit()
-    kaydet(s, "kayit", k.id, ayrinti={"rol": k.rol})
+    kaydet(s, "kayit", k.id, ayrinti={"rol": k.rol, "onay_bekliyor": bekle})
+    if bekle:
+        return {"bekliyor": True}
     return {"token": belirtec(k), "kullanici": kullanici_json(k)}
 
 
 @r.post("/login")
-def giris(g: Giris, s: Session = Depends(oturum)):
-    k = s.scalar(select(Kullanici).where(func.lower(Kullanici.eposta) == g.eposta.lower()))
+def giris(g: Giris, istek: Request, s: Session = Depends(oturum)):
+    e, ip = g.eposta.lower(), GV.istemci_ip(istek)
+    GV.denetle(f"giris:{e}", C.GIRIS_SINIR, 900)          # kaba kuvvet: hesap başına ve IP başına
+    GV.denetle(f"giris_ip:{ip}", C.GIRIS_IP_SINIR, 900)
+    k = s.scalar(select(Kullanici).where(func.lower(Kullanici.eposta) == e))
     if not k or not dogrula(g.sifre, k.sifre_ozeti):
-        kaydet(s, "giris_basarisiz", None, ayrinti={"eposta": g.eposta.lower()})
+        GV.SINIR.ekle(f"giris:{e}")
+        GV.SINIR.ekle(f"giris_ip:{ip}")
+        kaydet(s, "giris_basarisiz", None, ayrinti={"eposta": e, "ip": ip})
         raise HTTPException(401, "auth.bad_credentials")
     if not k.aktif:
-        raise HTTPException(403, "auth.inactive")
+        raise HTTPException(403, "auth.inactive")          # pasif ya da yönetici onayı bekleyen hesap
+    GV.SINIR.sifirla(f"giris:{e}")
     kaydet(s, "giris", k.id)
     return {"token": belirtec(k), "kullanici": kullanici_json(k)}
 
@@ -95,4 +110,4 @@ def sifre(p: SifreDegis, k: Kullanici = Depends(gecerli_kullanici), s: Session =
     k.sifre_ozeti = ozetle(p.yeni)
     s.commit()
     kaydet(s, "sifre_degisti", k.id)
-    return {"ok": True}
+    return {"ok": True, "token": belirtec(k)}          # eski belirteçler (başka cihazlar) geçersiz olur

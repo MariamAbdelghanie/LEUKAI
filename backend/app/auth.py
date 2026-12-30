@@ -2,6 +2,7 @@
 """Kimlik doğrulama: bcrypt parola özeti + JWT erişim belirteci + rol denetimi."""
 from __future__ import annotations
 from datetime import timedelta
+import hashlib
 import bcrypt
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -26,23 +27,38 @@ def dogrula(sifre: str, ozet: str) -> bool:
         return False
 
 
+def _surum(k: Kullanici) -> str:
+    """Parola değişince eski belirteçler geçersiz olsun diye parola özetinden türetilen kısa sürüm."""
+    return hashlib.sha256(k.sifre_ozeti.encode()).hexdigest()[:12]
+
+
 def belirtec(k: Kullanici) -> str:
-    yuk = {"sub": str(k.id), "rol": k.rol, "exp": simdi() + timedelta(minutes=C.JWT_SURE_DK), "iat": simdi()}
+    yuk = {"sub": str(k.id), "rol": k.rol, "pv": _surum(k), "exp": simdi() + timedelta(minutes=C.JWT_SURE_DK), "iat": simdi()}
     return jwt.encode(yuk, C.JWT_GIZLI, algorithm="HS256")
+
+
+def belirtecten_kullanici(t: str, s: Session) -> Kullanici:
+    """Belirteç imzası, süresi, kullanıcının etkinliği ve parola sürümü birlikte denetlenir."""
+    try:
+        yuk = jwt.decode(t or "", C.JWT_GIZLI, algorithms=["HS256"], options={"require": ["exp", "sub"]})
+    except jwt.PyJWTError:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.invalid_token")
+    try:
+        k = s.get(Kullanici, int(yuk["sub"]))
+    except (TypeError, ValueError):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.invalid_token")
+    if k is None or not k.aktif:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.inactive")
+    if yuk.get("pv") != _surum(k):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.invalid_token")
+    return k
 
 
 def gecerli_kullanici(kim: HTTPAuthorizationCredentials | None = Depends(_bearer),
                       s: Session = Depends(oturum)) -> Kullanici:
     if kim is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.required")
-    try:
-        yuk = jwt.decode(kim.credentials, C.JWT_GIZLI, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.invalid_token")
-    k = s.get(Kullanici, int(yuk["sub"]))
-    if k is None or not k.aktif:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "auth.inactive")
-    return k
+    return belirtecten_kullanici(kim.credentials, s)
 
 
 def rol_gerekli(*roller: str):

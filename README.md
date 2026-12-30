@@ -166,6 +166,24 @@ frontend/src           React app (pages, translations)
 docs                   screenshots, video, Turkish setup guide
 ```
 
+## Security
+
+- Passwords are hashed with bcrypt. Sessions use signed JWTs that stop working when the password is changed or the
+  account is deactivated, including the links used for images, the printed report and the FHIR export.
+- Roles (lab, physician, admin) are checked on every endpoint. New accounts are inactive until an administrator
+  approves them.
+- Failed logins are limited per account and per IP address, and registrations and assistant questions are also rate
+  limited.
+- Uploads are limited in number, file size and pixel count, and every file is checked to be a real image.
+- Responses carry security headers (Content-Security-Policy, X-Frame-Options, nosniff, no-referrer). The API schema
+  page is off by default.
+- File paths are checked so that a request cannot read outside its case folder. The database is only reached through
+  SQLAlchemy.
+- Docker publishes the app only on 127.0.0.1. To put it on a network it should sit behind an HTTPS reverse proxy.
+- No patient identity is stored, notes containing an 11-digit ID number are rejected, and every action goes into an
+  audit log chained with SHA-256.
+- The cloud model only receives the question, the cards, the case numbers and small cell crops.
+
 ## Limitations
 
 - It is a prototype and has not been tested in a clinic.

@@ -3,10 +3,11 @@
 from __future__ import annotations
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 from . import config as C
+from . import guvenlik as GV
 from .auth import yonetici_olustur
 from .db import Oturum, kur
 from .llm import rag
@@ -28,7 +29,9 @@ async def omur(app: FastAPI):
 
 
 app = FastAPI(title="LEUKAI API", version="2.0", lifespan=omur,
-              description="Periferik kan yayması analizi — araştırma prototipidir, tanı koymaz.")
+              description="Periferik kan yayması analizi — araştırma prototipidir, tanı koymaz.",
+              docs_url="/docs" if C.API_BELGELERI else None, redoc_url=None,
+              openapi_url="/openapi.json" if C.API_BELGELERI else None)   # API şeması yalnız istenirse açık
 app.add_middleware(CORSMiddleware, allow_origins=C.CORS, allow_methods=["*"], allow_headers=["*"], allow_credentials=False)
 app.include_router(kimlik.r)
 app.include_router(vakalar.r)
@@ -36,6 +39,23 @@ app.include_router(yonetim.r)
 app.include_router(vitrin.r)
 
 _DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+_CSP = {}
+
+
+@app.middleware("http")
+async def guvenlik_basliklari(istek: Request, sonraki):
+    yanit = await sonraki(istek)
+    for k, v in GV.BASLIKLAR.items():
+        yanit.headers.setdefault(k, v)
+    yol = istek.url.path
+    if not (C.API_BELGELERI and yol in ("/docs", "/openapi.json")):
+        satir_ici = yol.endswith("/print")                 # rapor belgesindeki "Yazdır" düğmesi
+        if satir_ici not in _CSP:
+            _CSP[satir_ici] = GV.csp(_DIST / "index.html", satir_ici)
+        yanit.headers.setdefault("Content-Security-Policy", _CSP[satir_ici])
+    if yol.startswith("/api/"):
+        yanit.headers.setdefault("Cache-Control", "no-store")
+    return yanit
 
 
 @app.get("/{yol:path}", include_in_schema=False)

@@ -23,7 +23,7 @@ services:
     build: { context: ., dockerfile: backend/Dockerfile, args: { ML: "1" } }
     depends_on:
       db: { condition: service_healthy }
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]     # yalnız bu bilgisayardan erişilir; ağa açmak için önüne HTTPS ters vekil koyun
     env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://leukai:${DB_PASSWORD:-leukai}@db:5432/leukai

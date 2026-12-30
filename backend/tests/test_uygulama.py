@@ -8,12 +8,13 @@ from pathlib import Path
 TMP = Path(tempfile.mkdtemp())
 os.environ["DATABASE_URL"] = f"sqlite:///{TMP / 't.db'}"
 os.environ["LEUKAI_VERI"] = str(TMP / "data")
-os.environ["LEUKAI_JWT_SECRET"] = "test"
+os.environ["LEUKAI_JWT_SECRET"] = "test-anahtari-en-az-32-karakter-uzunlugunda"
 os.environ["LEUKAI_LLM"] = ""
 # uygulamanın .env ayarları testlere sızmasın (konteyner içinde çalıştırıldığında): yönetici hesabı oluşturulmaz,
 # kayıt açık, bulut dil modelleri kapalı (testler gerçek Gemini/Claude kotası harcamaz)
 os.environ["LEUKAI_ADMIN_PASSWORD"] = ""
 os.environ["LEUKAI_OPEN_REGISTRATION"] = "1"
+os.environ["LEUKAI_REGISTRATION_APPROVAL"] = "0"          # onay akışı test_guvenlik içinde ayrıca denenir
 os.environ["LEUKAI_GEMINI"] = "0"
 os.environ["LEUKAI_CLAUDE"] = "0"
 os.environ["GEMINI_API_KEY"] = ""
@@ -403,3 +404,63 @@ def test_gorsel_etiket_sayi():
     assert dis
     t, _ = K.bicim_duzelt("Değerler aynıdır [BU VAKA, KARŞILAŞTIRMA VAKASI 1: LK-ARSIV-036].")
     assert "[" not in t
+
+
+def test_guvenlik(c, tmp_path, monkeypatch):
+    from app import config as C
+    from app import guvenlik as GV
+    from app.routers import vakalar as VR
+    from fastapi import HTTPException
+    GV.SINIR.hepsini_sifirla()
+    admin = {"Authorization": "Bearer " + c.post("/api/auth/login", json={"eposta": "ilk@test.com", "sifre": "parola1234"}).json()["token"]}
+    # güvenlik başlıkları ve CSP
+    h = c.get("/api/auth/me", headers=admin).headers
+    assert h["x-content-type-options"] == "nosniff" and h["x-frame-options"] == "SAMEORIGIN"
+    assert h["referrer-policy"] == "no-referrer" and "default-src 'self'" in h["content-security-policy"]
+    # sistem durumu yalnız yönetici; API şeması varsayılan kapalı
+    assert c.get("/api/health").status_code == 401
+    assert c.get("/api/health", headers=admin).status_code == 200
+    assert c.get("/openapi.json").status_code != 200 or "paths" not in c.get("/openapi.json").text
+    # yeni kayıt yönetici onayı bekler
+    monkeypatch.setattr(C, "KAYIT_ONAY", True)
+    r = c.post("/api/auth/register", json={"ad": "Yeni Kişi", "eposta": "bekleyen@test.com", "sifre": "parola1234"})
+    assert r.status_code == 200 and r.json() == {"bekliyor": True}
+    assert c.post("/api/auth/login", json={"eposta": "bekleyen@test.com", "sifre": "parola1234"}).status_code == 403
+    uid = next(k["id"] for k in c.get("/api/users", headers=admin).json() if k["eposta"] == "bekleyen@test.com")
+    c.patch(f"/api/users/{uid}", json={"aktif": True}, headers=admin)
+    t1 = c.post("/api/auth/login", json={"eposta": "bekleyen@test.com", "sifre": "parola1234"}).json()["token"]
+    # URL'deki belirteç: pasif kullanıcı dosya/rapor alamaz
+    _vaka_ekle("T-G")
+    c.patch(f"/api/users/{uid}", json={"aktif": False}, headers=admin)
+    assert c.get(f"/api/cases/T-G/files/x.jpg?token={t1}").status_code == 401
+    c.patch(f"/api/users/{uid}", json={"aktif": True}, headers=admin)
+    # parola değişince eski belirteç geçersiz, yenisi geçerli
+    r = c.post("/api/auth/password", json={"eski": "parola1234", "yeni": "yeniparola99"}, headers={"Authorization": f"Bearer {t1}"})
+    assert r.status_code == 200 and r.json()["token"]
+    assert c.get("/api/auth/me", headers={"Authorization": f"Bearer {t1}"}).status_code == 401
+    assert c.get("/api/auth/me", headers={"Authorization": "Bearer " + r.json()["token"]}).status_code == 200
+    # kaba kuvvet: 5 hatalı denemeden sonra doğru parola da 429
+    for _ in range(C.GIRIS_SINIR):
+        assert c.post("/api/auth/login", json={"eposta": "bekleyen@test.com", "sifre": "yanlis"}).status_code == 401
+    r = c.post("/api/auth/login", json={"eposta": "bekleyen@test.com", "sifre": "yeniparola99"})
+    assert r.status_code == 429 and r.headers.get("retry-after")
+    GV.SINIR.hepsini_sifirla()
+    assert c.post("/api/auth/login", json={"eposta": "bekleyen@test.com", "sifre": "yeniparola99"}).status_code == 200
+    # yükleme denetimi: görüntü olmayan dosya ve sıkıştırma bombası reddedilir
+    sahte = tmp_path / "a.jpg"
+    sahte.write_bytes(b"bu bir resim degil")
+    try:
+        VR._goruntu_denetle(sahte)
+        assert False
+    except HTTPException as e:
+        assert e.status_code == 400
+    from PIL import Image
+    buyuk = tmp_path / "b.png"
+    Image.new("L", (100, 100)).save(buyuk)
+    monkeypatch.setattr(C, "MAKS_PIKSEL", 5000)
+    try:
+        VR._goruntu_denetle(buyuk)
+        assert False
+    except HTTPException as e:
+        assert e.status_code == 413
+    GV.SINIR.hepsini_sifirla()

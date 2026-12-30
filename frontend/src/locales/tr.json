@@ -62,9 +62,10 @@
     "forgot": "Şifremi unuttum",
     "forgotHelp": "Şifre sıfırlama için sistem yöneticinize başvurun.",
     "logout": "Çıkış Yap",
-    "roleNote": "Yeni hesaplar laboratuvar rolüyle açılır. Hekim rolünü yönetici verir.",
+    "roleNote": "Yeni hesaplar laboratuvar rolüyle ve yönetici onayıyla açılır. Hekim rolünü yönetici verir.",
     "assistantHi": "Merhaba, ben LEUKAI Asistan",
-    "assistantSub": "Devam etmek için hesabınızla giriş yapın"
+    "assistantSub": "Devam etmek için hesabınızla giriş yapın",
+    "pendingCreated": "Hesabınız oluşturuldu. Yönetici etkinleştirdikten sonra giriş yapabilirsiniz."
   },
   "roles": {
     "lab": "Laboratuvar",
@@ -668,7 +669,7 @@
   "errors": {
     "auth.bad_credentials": "E-posta veya şifre hatalı.",
     "auth.email_taken": "Bu e-posta ile kayıtlı bir hesap var.",
-    "auth.inactive": "Hesap pasif.",
+    "auth.inactive": "Hesap pasif ya da yönetici onayı bekliyor.",
     "auth.required": "Oturum süresi doldu, tekrar giriş yapın.",
     "auth.invalid_token": "Oturum süresi doldu, tekrar giriş yapın.",
     "auth.forbidden": "Bu işlem için yetkiniz yok.",
@@ -687,7 +688,11 @@
     "case.delete_archive": "Arşiv ve demo vakaları silinemez.",
     "case.delete_signed": "İmzalanmış vaka tıbbi kayıttır; silinemez.",
     "case.delete_processing": "Vaka hâlâ işleniyor; bitince silebilirsiniz.",
-    "case.guideNoCloud": "İnceleme rehberi için Gemini anahtarı (GEMINI_API_KEY) gerekir."
+    "case.guideNoCloud": "İnceleme rehberi için Gemini anahtarı (GEMINI_API_KEY) gerekir.",
+    "auth.too_many": "Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin.",
+    "case.too_many_images": "Tek seferde en çok 200 görüntü yüklenebilir.",
+    "case.image_too_large": "Görüntülerden biri çok büyük (en çok 40 MB ve 60 megapiksel).",
+    "case.bad_image": "Dosyalardan biri geçerli bir görüntü değil."
   },
   "terms": {
     "Akut": "Akut",

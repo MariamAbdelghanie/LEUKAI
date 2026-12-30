@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useMutation } from "@tanstack/react-query";
 import { BarChart3, ChevronRight, LogOut, Shield, ShieldCheck, LifeBuoy, Check } from "lucide-react";
-import { api, type Kullanici } from "../api";
+import { api, belirtec, type Kullanici } from "../api";
 import { useAuth } from "../auth";
 import type { Dil } from "../i18n";
 import { DilSecici } from "../Shell";
@@ -17,7 +17,10 @@ export function Profil() {
     mutationFn: (v: Partial<Kullanici>) => api<Kullanici>("/api/auth/me", { method: "PATCH", json: v }),
     onSuccess: (k) => { guncelle(k); setKayitli(true); setTimeout(() => setKayitli(false), 2500); },
   });
-  const sifre = useMutation({ mutationFn: (v: { eski: string; yeni: string }) => api("/api/auth/password", { method: "POST", json: v }) });
+  const sifre = useMutation({
+    mutationFn: (v: { eski: string; yeni: string }) => api<{ ok: boolean; token?: string }>("/api/auth/password", { method: "POST", json: v }),
+    onSuccess: (r) => { if (r.token) belirtec.koy(r.token); },        // parola değişince eski oturumlar kapanır; bu cihaz yeni belirteçle devam eder
+  });
   if (!kullanici) return null;
   const profilGonder = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); const f = new FormData(e.currentTarget);

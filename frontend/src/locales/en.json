@@ -62,9 +62,10 @@
     "forgot": "Forgot password",
     "forgotHelp": "Contact your system administrator to reset your password.",
     "logout": "Sign out",
-    "roleNote": "New accounts start with the laboratory role. An administrator grants the physician role.",
+    "roleNote": "New accounts get the lab role and need administrator approval. The physician role is given by an administrator.",
     "assistantHi": "Hello, I'm the LEUKAI Assistant",
-    "assistantSub": "Sign in with your account to continue"
+    "assistantSub": "Sign in with your account to continue",
+    "pendingCreated": "Your account was created. You can sign in after an administrator activates it."
   },
   "roles": {
     "lab": "Laboratory",
@@ -668,7 +669,7 @@
   "errors": {
     "auth.bad_credentials": "Wrong email or password.",
     "auth.email_taken": "An account with this email exists.",
-    "auth.inactive": "Account is inactive.",
+    "auth.inactive": "The account is inactive or waiting for administrator approval.",
     "auth.required": "Session expired, please sign in again.",
     "auth.invalid_token": "Session expired, please sign in again.",
     "auth.forbidden": "You are not allowed to do this.",
@@ -687,7 +688,11 @@
     "case.delete_archive": "Archive and demo cases cannot be deleted.",
     "case.delete_signed": "A signed case is a medical record and cannot be deleted.",
     "case.delete_processing": "The case is still processing; you can delete it when it finishes.",
-    "case.guideNoCloud": "The review guide needs a Gemini key (GEMINI_API_KEY)."
+    "case.guideNoCloud": "The review guide needs a Gemini key (GEMINI_API_KEY).",
+    "auth.too_many": "Too many attempts. Please try again a little later.",
+    "case.too_many_images": "You can upload at most 200 images at once.",
+    "case.image_too_large": "One of the images is too large (max 40 MB and 60 megapixels).",
+    "case.bad_image": "One of the files is not a valid image."
   },
   "terms": {
     "Akut": "Acute",

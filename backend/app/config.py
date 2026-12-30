@@ -21,6 +21,20 @@ JWT_SURE_DK = int(os.environ.get("LEUKAI_JWT_MINUTES", "720"))
 ADMIN_EPOSTA = os.environ.get("LEUKAI_ADMIN_EMAIL", "admin@leukai.local")
 ADMIN_SIFRE = os.environ.get("LEUKAI_ADMIN_PASSWORD", "")                     # boşsa yönetici oluşturulmaz
 KAYIT_ACIK = os.environ.get("LEUKAI_OPEN_REGISTRATION", "1") != "0"           # yeni kayıtlar 'lab' rolüyle açılır
+KAYIT_ONAY = os.environ.get("LEUKAI_REGISTRATION_APPROVAL", "1") != "0"       # yeni hesap yönetici etkinleştirene kadar pasif
+if len(JWT_GIZLI) < 32 and os.environ.get("LEUKAI_JWT_SECRET"):
+    import warnings
+    warnings.warn("LEUKAI_JWT_SECRET en az 32 karakter olmalı", stacklevel=1)
+
+# Güvenlik sınırları
+GIRIS_SINIR = int(os.environ.get("LEUKAI_LOGIN_LIMIT", "5"))                  # aynı e-postaya 15 dakikada en çok hatalı giriş
+GIRIS_IP_SINIR = int(os.environ.get("LEUKAI_LOGIN_IP_LIMIT", "20"))           # aynı IP'den 15 dakikada en çok hatalı giriş
+KAYIT_IP_SINIR = int(os.environ.get("LEUKAI_REGISTER_LIMIT", "5"))            # aynı IP'den saatte en çok kayıt
+SORU_SINIR = int(os.environ.get("LEUKAI_QA_LIMIT", "30"))                     # kullanıcı başına dakikada en çok soru
+MAKS_GORUNTU = int(os.environ.get("LEUKAI_MAX_IMAGES", "200"))                # bir yüklemede en çok görüntü
+MAKS_DOSYA_MB = int(os.environ.get("LEUKAI_MAX_IMAGE_MB", "40"))              # görüntü başına en büyük boyut
+MAKS_PIKSEL = int(os.environ.get("LEUKAI_MAX_PIXELS", "60000000"))            # görüntü başına en çok piksel (sıkıştırma bombası)
+API_BELGELERI = os.environ.get("LEUKAI_API_DOCS", "0") != "0"                 # /docs yalnız istenirse açık
 
 # Dil modeli (Ollama). Boşsa rapor ve cevaplar şablonla üretilir.
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
