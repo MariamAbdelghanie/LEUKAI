@@ -12,7 +12,8 @@ The interface is in Turkish and English.
 
 ![LEUKAI demo](docs/img/demo.gif)
 
-A longer video is in [docs/leukai-demo.mp4](docs/leukai-demo.mp4).
+The demo starts from sign-in and goes through a full case. The same video in full quality is in
+[docs/leukai-demo.mp4](docs/leukai-demo.mp4).
 
 ## Features
 
@@ -117,14 +118,14 @@ All results are on data that was not used for training that part.
 |---|---|---|
 | Subtype classifier | Accuracy, leave-one-group-out, 37 patient groups, 50 archives | 0.700 |
 | | Acute / chronic accuracy | 0.880 |
-| | Per class (ALL, AML, CLL, CML) | 0.71, 0.61, 0.80, 0.00 |
+| | Per class (ALL, AML, CLL, CML) | 0.71, 0.61, 0.80, 0.67 |
 | Report model, 13 test archives | Faithfulness to the input, before and after fine-tuning | 0.302 → 1.000 |
 | | Valid JSON on a format it was not trained on | 0.958 → 0.990 |
 | | Citing the correct card in answers | 0.000 → 0.979 |
 | Card search, 70 questions | Correct card in the top 4, without and with keywords | 0.900 → 0.986 |
 | Suspicious cell filter | Diagnoses changed on 19 archives | 0 |
 
-The CML result is 0.00 because there are only 3 CML archives. I wrote the 70 search questions and the card keywords
+The CML number is based on only 3 archives (2 of them correct), so it is not reliable. I wrote the 70 search questions and the card keywords
 myself, so that number should be tested again with questions from someone else. The suspicious cell filter did not
 change any diagnosis, so it is only used for display and for choosing evidence cells, not for classification.
 
