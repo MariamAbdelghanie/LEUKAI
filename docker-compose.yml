@@ -1,0 +1,39 @@
+# docker compose up --build   →   http://localhost:8000
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: leukai
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-leukai}
+      POSTGRES_DB: leukai
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leukai"]
+      interval: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+      - ./backend/modeller/llm:/models/llm:ro      # leukai-q8_0.gguf + Modelfile
+    # GPU varsa: deploy.resources.reservations.devices ile ekleyin
+
+  app:
+    build: { context: ., dockerfile: backend/Dockerfile, args: { ML: "1" } }
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://leukai:${DB_PASSWORD:-leukai}@db:5432/leukai
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend/modeller:/app/backend/modeller
+      - hf:/root/.cache/huggingface
+
+volumes:
+  pgdata:
+  ollama:
+  hf:

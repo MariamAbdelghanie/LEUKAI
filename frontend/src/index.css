@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "./leukai.css";
+
+@theme {
+  --font-sans: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* klinik görünüm: daha az yuvarlak köşe, daha ölçülü kalınlık */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+  --font-weight-extrabold: 650;
+  --font-weight-bold: 600;
+
+  --color-wine-50: #fbf3f5;
+  --color-wine-100: #f6e3e9;
+  --color-wine-200: #ecc3cf;
+  --color-wine-300: #d98da1;
+  --color-wine-500: #a11d42;
+  --color-wine-600: #851034;
+  --color-wine-700: #6c0926;
+  --color-wine-800: #52061c;
+  --color-wine-900: #360412;
+
+  --color-ink: #2b0d1a;
+  --color-muted: #6b4a57;
+  --color-line: #f0dde2;
+  --color-paper: #fbf3f4;
+
+  --color-ok: #1d7a4c;
+  --color-ok-bg: #e8f5ee;
+  --color-warn: #8f5a00;
+  --color-warn-bg: #fff4dc;
+  --color-bad: #b42318;
+  --color-bad-bg: #fdecea;
+
+  /* ikinci vurgu: plazma camgöbeği — yapay zekâ/bilgi öğeleri, karşıt kanıt */
+  --color-teal-50: #ecfbfd;
+  --color-teal-100: #cff3f8;
+  --color-teal-200: #9fe3ee;
+  --color-teal-500: #0e9bb4;
+  --color-teal-600: #0b7f95;
+  --color-teal-700: #0e6577;
+  --color-teal-800: #0f4f5d;
+
+  /* üçüncü renk: gece laciverti — başlık bantları, sohbet başlığı, koyu kartlar */
+  --color-night-50: #fbe8ec;
+  --color-night-100: #f0dde2;
+  --color-night-300: #b08d99;
+  --color-night-500: #8a5b6d;
+  --color-night-700: #6b4a57;
+  --color-night-800: #4a1024;
+  --color-night-900: #2b0d1a;
+  --color-night-950: #1d0711;
+
+  --color-nucleus: #862a5b;
+  --color-cytoplasm: #c3a7f2;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-wine-600); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ------------------------------------------------ hareket */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes pulse-dot { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.pulse-dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 0.4s ease-out both; }
+
+/* sayfa / sekme geçişi */
+@keyframes page-in { from { opacity: 0; transform: translateY(14px) scale(0.995); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* sıralı giriş: style={{"--i": n}} */
+.stagger > * { animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+/* kartlar: hafif kalkma */
+.lift { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgb(94 8 34 / 0.35); }
+
+/* başlıktaki hücre görseli: yavaş süzülme */
+@keyframes float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -10px, 0) rotate(1.5deg); } }
+.float { animation: float 9s ease-in-out infinite; }
+
+/* arka plan: yavaş kayan bulanık lekeler + süzülen eritrositler */
+.arka { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.leke { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.5; will-change: transform; }
+@keyframes kay1 { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(8vw, 6vh, 0) scale(1.12); } }
+@keyframes kay2 { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-7vw, -5vh, 0) scale(0.92); } }
+@keyframes kay3 { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(5vw, -8vh, 0); } }
+.leke-1 { width: 42vw; height: 42vw; top: -12vw; inset-inline-end: -10vw; background: #f6c9d5; animation: kay1 26s ease-in-out infinite; }
+.leke-2 { width: 34vw; height: 34vw; bottom: -14vw; inset-inline-start: -10vw; background: #bfeaf2; animation: kay2 32s ease-in-out infinite; }
+.leke-3 { width: 24vw; height: 24vw; top: 38%; inset-inline-start: 38%; background: #f3dbe6; opacity: 0.4; animation: kay3 38s ease-in-out infinite; }
+.leke-4 { width: 20vw; height: 20vw; bottom: 8%; inset-inline-end: 18%; background: #e4d4f4; opacity: 0.4; animation: kay1 30s ease-in-out infinite reverse; }
+/* büyük 3B hücre görseli: belirgin, yavaş bir süzülme + hafif yakınlaşma (artık durağan görünmez) */
+@keyframes hucre-suz {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  25%  { transform: translate3d(-6vw, 5vh, 0) rotate(7deg) scale(1.08); }
+  50%  { transform: translate3d(-2vw, 10vh, 0) rotate(-3deg) scale(1.12); }
+  75%  { transform: translate3d(4vw, 3vh, 0) rotate(-8deg) scale(1.04); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+@keyframes hucre-suz-ayna {
+  0%   { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
+  33%  { transform: scaleX(-1) translate3d(5vw, -6vh, 0) rotate(-8deg) scale(1.1); }
+  66%  { transform: scaleX(-1) translate3d(-3vw, -2vh, 0) rotate(6deg) scale(0.95); }
+  100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
+}
+.arka-hucre { position: absolute; pointer-events: none; user-select: none; will-change: transform; animation: hucre-suz 28s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+.arka-hucre-1 { width: min(62vw, 980px); top: -8vw; inset-inline-end: -14vw; opacity: 0.4; }
+.arka-hucre-2 { width: min(42vw, 640px); bottom: -10vw; inset-inline-start: -12vw; opacity: 0.26; animation: hucre-suz-ayna 34s ease-in-out infinite; }
+/* aşağıdan yükselen 3B hücreler; derinlik: uzaktakiler küçük, bulanık ve soluk */
+@keyframes suz {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(calc(var(--dx) * -0.6), -60vh, 0) rotate(calc(var(--r) * 0.5)); }
+  to   { transform: translate3d(var(--dx), -125vh, 0) rotate(var(--r)); }
+}
+.yukselen { position: absolute; bottom: -130px; will-change: transform; animation: suz var(--t) linear infinite; animation-delay: var(--g); }
+.derin-0 { opacity: 0.5; filter: drop-shadow(0 10px 14px rgb(150 20 50 / 0.25)); }
+.derin-1 { opacity: 0.38; filter: blur(1.5px); }
+.derin-2 { opacity: 0.26; filter: blur(3px); }
+
+/* yazıyor göstergesi */
+@keyframes nokta { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-4px); opacity: 1; } }
+.yaziyor span { display: inline-block; width: 6px; height: 6px; margin-inline: 2px; border-radius: 9999px; background: currentColor; animation: nokta 1.2s ease-in-out infinite; }
+.yaziyor span:nth-child(2) { animation-delay: 0.15s; }
+.yaziyor span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes imlec { 50% { opacity: 0; } }
+.imlec::after { content: "▍"; margin-inline-start: 2px; color: var(--color-teal-600); animation: imlec 1s steps(1) infinite; }
+
+/* ilerleme çizgisi (bekleme) */
+@keyframes tara { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.tara { position: relative; overflow: hidden; }
+.tara::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--color-teal-500), transparent); animation: tara 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arka .leke, .arka .yukselen, .arka-hucre, .float { animation: none !important; }
+}
+
+/* süzülen tıbbi simgeler */
+@keyframes simge-suz { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); } 50% { transform: translate3d(0, -14px, 0) rotate(4deg); } }
+.simge-suz { animation: simge-suz 7s ease-in-out infinite; }
+@keyframes nabiz { 0% { stroke-dashoffset: 240; } 60%, 100% { stroke-dashoffset: 0; } }
+.nabiz path { stroke-dasharray: 240; animation: nabiz 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .simge-suz, .nabiz path { animation: none !important; } }
+
+/* ================================================ koyu tema
+   Renk değişkenleri .dark altında yeniden tanımlanır; açık temada metin ve dolgu için
+   aynı rengi kullanan sınıflar (ör. wine-700) burada ayrıca düzeltilir. */
+.dark {
+  color-scheme: dark;
+  --color-paper: #16070e;
+  --color-ink: #faeaef;
+  --color-muted: #cfafbb;
+  --color-line: #452233;
+
+  --color-ok: #5fd394;  --color-ok-bg: #0f2a1e;
+  --color-warn: #f3c065; --color-warn-bg: #2b2111;
+  --color-bad: #ff8d82;  --color-bad-bg: #331519;
+
+  /* şarap: koyu zeminde metin olarak okunabilir açık tonlar */
+  --color-wine-50: #241321;
+  --color-wine-100: #331a2c;
+  --color-wine-200: #4d2640;
+  --color-wine-300: #9b4a68;
+  --color-wine-500: #ec6f90;
+  --color-wine-600: #e0577d;
+  --color-wine-700: #f394ad;
+  --color-wine-800: #f7b3c5;
+  --color-wine-900: #fbd3de;
+
+  --color-teal-50: #0c2730;
+  --color-teal-100: #10343e;
+  --color-teal-200: #1b4b57;
+  --color-teal-600: #3cc3d9;
+  --color-teal-700: #67d3e4;
+
+  --color-night-50: #371726;
+  --color-night-100: #452233;
+  --color-night-300: #8d6474;
+  --color-night-500: #cfafbb;
+  --color-night-700: #e7cdd6;
+}
+/* dolgu olarak kullanılan şarap tonları koyu kalır (beyaz yazı okunur) */
+.dark .bg-wine-700, .dark .bg-wine-700\/70 { background-color: #b0214b; }
+.dark .bg-wine-800, .dark .bg-wine-800\/85, .dark .hover\:bg-wine-800:hover { background-color: #8e1539; }
+.dark .bg-wine-600 { background-color: #c42c58; }
+.dark .from-wine-700 { --tw-gradient-from: #a11a44; }
+.dark .from-wine-600 { --tw-gradient-from: #b7254f; }
+.dark .from-wine-500 { --tw-gradient-from: #c9305c; }
+.dark .to-wine-800 { --tw-gradient-to: #6e0f2d; }
+.dark .text-white, .dark .hover\:text-white:hover { color: #fff; }
+.dark .text-night-800 { color: #f3dbe3; }
+.dark .text-night-900 { color: #faeaef; }
+.dark .text-amber-800 { color: #fcd34d; }
+.dark .bg-amber-50 { background-color: #2a2110; }
+.dark .bg-amber-100 { background-color: #3a2c10; }
+
+/* beyaz yüzeyler → koyu lacivert kart */
+.dark .bg-white { background-color: #26101b; }
+.dark .bg-white\/95 { background-color: rgb(38 16 27 / 0.95); }
+.dark .bg-white\/90 { background-color: rgb(38 16 27 / 0.9); }
+.dark .bg-white\/85 { background-color: rgb(38 16 27 / 0.82); }
+.dark .bg-white\/80 { background-color: rgb(38 16 27 / 0.8); }
+.dark .bg-white\/70, .dark .hover\:bg-white\/70:hover { background-color: rgb(38 16 27 / 0.7); }
+.dark .border-white, .dark .ring-white { border-color: #26101b; --tw-ring-color: #26101b; }
+.dark .border-white\/70, .dark .border-white\/40, .dark .ring-white\/70 { border-color: rgb(255 255 255 / 0.08); --tw-ring-color: rgb(255 255 255 / 0.08); }
+.dark .lift:hover { box-shadow: 0 16px 34px -18px rgb(0 0 0 / 0.7); }
+.dark input, .dark textarea, .dark select { color: var(--color-ink); }
+.dark ::placeholder { color: rgb(158 169 198 / 0.7); }
+
+/* arka plan: koyu zeminde lekeler hafif ışıma, hücre çizimi kısık ve doygun */
+.dark .leke { opacity: 0.16; filter: blur(90px); }
+.dark .leke-1 { background: #c2264f; }
+.dark .leke-2 { background: #0e9bb4; }
+.dark .leke-3 { background: #5b3a8a; opacity: 0.14; }
+.dark .leke-4 { background: #b77a12; opacity: 0.1; }
+.dark .arka-hucre { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) saturate(1.6) brightness(0.75); }
+.dark .arka-hucre-1 { opacity: 0.3; }
+.dark .arka-hucre-2 { opacity: 0.18; }
+.dark .yukselen { mix-blend-mode: screen; }
+.dark .derin-0 { opacity: 0.42; filter: drop-shadow(0 0 12px rgb(224 87 125 / 0.45)); }
+/* koyu kalması gereken lacivert dolgular */
+.dark .to-night-700 { --tw-gradient-to: #22335a; }
+.dark .from-night-500 { --tw-gradient-from: #3b4f80; }
+.dark .hover\:bg-white:hover { background-color: #371726; }
+.dark .hover\:border-night-300:hover { border-color: #4a5b88; }
+/* görüntü zemini ve koyu rozetler: ink koyu temada açık olduğu için sabit koyu */
+.dark .bg-ink\/95 { background-color: rgb(4 7 14 / 0.95); }
+.dark .bg-ink\/75 { background-color: rgb(4 7 14 / 0.75); }
+.dark .bg-ink\/70 { background-color: rgb(4 7 14 / 0.7); }
+/* koyu bantlar üzerindeki açık yazılar açık kalır */
+.dark .text-night-100 { color: #d8deed; }
+.dark .text-teal-200 { color: #9fe3ee; }
+
+/* kullanım kılavuzu penceresi */
+.rehber::backdrop { background: rgb(10 18 34 / 0.45); backdrop-filter: blur(3px); }
+.rehber[open] { animation: page-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }

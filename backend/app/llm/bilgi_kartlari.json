@@ -1,0 +1,498 @@
+{
+ "K01": {
+  "baslik": "Akut miyeloid lösemi (AML)",
+  "metin": "Miyeloid seri blastlarının birikimidir. Blastlar genellikle orta-büyük boyutlu, ince kromatinli ve belirgin nükleollüdür; sitoplazmada granül ve Auer çubukları görülebilir. WHO 2022'de AML iki ana gruba ayrılır: tanımlayıcı genetik değişikliği olanlar ve farklılaşmaya göre tanımlananlar. Farklılaşmaya göre tanımlanan AML'de blast eşiği %20'dir; tanımlayıcı genetik değişikliği olan tiplerin çoğunda bu eşik aranmaz (BCR::ABL1 ve CEBPA mutasyonlu AML hariç). Kesin tanı akım sitometrisi ve genetik testlerle konur.",
+  "kaynak": "Khoury JD ve ark. WHO 2022 (5. baskı) miyeloid neoplaziler. Leukemia 2022;36:1703–1719",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "akut miyeloid lösemi, acute myeloid leukemia, miyeloblast, myeloblast, AML tanımı"
+ },
+ "K02": {
+  "baslik": "Akut lenfoblastik lösemi (ALL)",
+  "metin": "Lenfoid öncül hücrelerin (lenfoblastların) birikimidir ve çocuklarda en sık görülen lösemidir. Lenfoblastlar küçük-orta boyutlu, sitoplazması dar, kromatini ince hücrelerdir; nükleol belirsiz olabilir ve Auer çubuğu görülmez. B ya da T kökeni akım sitometrisiyle belirlenir. Kemik iliğinde blast oranı genellikle %20'nin üzerindedir.",
+  "kaynak": "Alaggio R ve ark. WHO 2022 (5. baskı) lenfoid neoplaziler. Leukemia 2022;36:1720–1748; StatPearls, Lymphoblastic Lymphoma (2025)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "akut lenfoblastik lösemi, acute lymphoblastic leukemia, lenfoblast, lymphoblast, çocukluk çağı lösemisi"
+ },
+ "K03": {
+  "baslik": "Kronik lenfositik lösemi (KLL)",
+  "metin": "Olgun görünümlü, küçük ve birbirine benzeyen B lenfositlerinin birikimidir. Çekirdek yuvarlak ve yoğun, kromatin kısmen kümelenmiş, sitoplazma dardır; nükleol belirgin değildir. Tanı için kanda en az 3 ay süren 5×10⁹/L ve üzeri B lenfosit ve klonalitenin akım sitometrisiyle gösterilmesi gerekir.",
+  "kaynak": "Hallek M ve ark. iwCLL 2018 kılavuzu. Blood 2018;131(25):2745–2760",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "kronik lenfositik lösemi, chronic lymphocytic leukemia, CLL, olgun küçük lenfosit, yaşlı erişkin"
+ },
+ "K04": {
+  "baslik": "Kronik miyeloid lösemi (KML)",
+  "metin": "BCR::ABL1 füzyonu (Philadelphia kromozomu, t(9;22)) taşıyan miyeloproliferatif bir neoplazidir. Kronik fazda yaymada her evreden granülosit artışı, bazofili ve eozinofili görülür; blast oranı düşüktür. WHO 2022 hızlanmış fazı ayrı bir evre olarak kullanmayı bırakmıştır; ICC 2022 ise %10–19 blastla hızlanmış fazı korur. Blast fazı için %20 ve üzeri blast aranır. Tanı BCR::ABL1'in sitogenetik ya da moleküler testle gösterilmesiyle konur.",
+  "kaynak": "Khoury JD ve ark. WHO 2022 (5. baskı) miyeloid neoplaziler. Leukemia 2022;36:1703–1719; Arber DA ve ark. International Consensus Classification (ICC) 2022. Blood 2022;140(11):1200–1228",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "kronik miyeloid lösemi, chronic myeloid leukemia, CML, granülosit artışı, myelocyte, BCR-ABL"
+ },
+ "K05": {
+  "baslik": "Blast morfolojisi ve N:C oranı",
+  "metin": "Blastlarda çekirdek büyük, kromatin ince ve açık, sitoplazma dardır; bu yüzden çekirdek/sitoplazma (N:C) oranı yüksektir. Ancak küçük olgun lenfositlerin de sitoplazması dardır ve N:C oranları yüksek olabilir. Bu nedenle N:C oranı tek başına blastı ya da alt tipi ayırt etmez.",
+  "kaynak": "NCBI Bookshelf NBK563148 (Histology, White Blood Cell); hematoloji morfoloji kaynakları",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "blast görünümü, blast morphology, nükleol, ince kromatin, çekirdek sitoplazma oranı, nuclear-cytoplasmic ratio"
+ },
+ "K06": {
+  "baslik": "Tanıyı doğrulama yöntemleri",
+  "metin": "Lösemi tanısı yalnız kan yaymasına dayanmaz. Kemik iliği aspirasyonu ve biyopsisi, akım sitometrisi (hücre kökeni ve olgunluğu), sitogenetik ve moleküler testler (örneğin BCR::ABL1, PML::RARA) ve klinik bulgular birlikte değerlendirilir. Kesin tanı ve tedavi kararı hematoloğa aittir.",
+  "kaynak": "Khoury JD ve ark. WHO 2022 (5. baskı) miyeloid neoplaziler. Leukemia 2022;36:1703–1719; Alaggio R ve ark. WHO 2022 (5. baskı) lenfoid neoplaziler. Leukemia 2022;36:1720–1748",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "kesin tanı, definitive diagnosis, kemik iliği aspirasyonu, bone marrow biopsy, sitogenetik, moleküler test"
+ },
+ "K07": {
+  "baslik": "LEUKAI karar kuralları",
+  "metin": "Kabul edilen hücre sayısı 15'in altındaysa dört sınıflı alt tip verilmez. Model güveni ölçülen en düşük güven bandının altındaysa da alt tip verilmez. Tespit kutularının %60'ından fazlası kalite kapısında elenirse görüntülerin yeniden çekilmesi istenir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "karar kuralı, decision rule, en az 15 hücre, alt tip önerisi nasıl verilir, eşik"
+ },
+ "K08": {
+  "baslik": "LEUKAI doğruluğu ve güven bandı",
+  "metin": "Alt tip sınıflandırıcısının doğruluğu, hasta gruplarının dışarıda bırakıldığı doğrulamada (37 grup, 50 arşiv) 0,700'dür. Raporda verilen güven bandı, geçmişte aynı banttaki vakalarda gözlenen doğruluğu gösterir. Olasılık değeri, kararın doğru olma şansı demek değildir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "doğruluk, accuracy, güven bandı, kalibrasyon, calibration, ne kadar güvenilir"
+ },
+ "K09": {
+  "baslik": "Hücre tipi modeli ve olası blast oranı",
+  "metin": "Hücre tipi tahmini başka bir veri setinde (Munich) eğitilmiş bir modelden gelir; görüntüler griye çevrilip CLAHE uygulanır. Sağlıklı hücrelerde lenfosit doğruluğu 0,822, sağlıklı hücreye yanlış blast deme oranı 0,014'tür. Olası blast oranı kalibre değildir; KLL arşivlerinde bile yaklaşık 0,27 çıkar. Bu yüzden %20 gibi klinik blast eşikleriyle karşılaştırılamaz, yalnız göreli bilgi verir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "olası blast oranı, blast fraction estimate, hücre tipi modeli, blast benzeri hücre yüzdesi"
+ },
+ "K10": {
+  "baslik": "SHAP katkıları",
+  "metin": "SHAP katkıları, yalnız bölütleme ve renk özelliklerini kullanan açıklayıcı modelde her ölçümün sonuca katkısını gösterir. Pozitif katkı sonucu destekler, negatif katkı zayıflatır. Açıklayıcı model ana sınıflandırıcıdan ayrıdır; ana kararın kendisini değil, ölçümlerin hangi yönde etkili olduğunu anlatır.",
+  "kaynak": "Lundberg SM, Lee SI. A Unified Approach to Interpreting Model Predictions. NeurIPS 2017",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "SHAP, özellik katkısı, feature importance, açıklanabilirlik, hangi özellik kararı etkiledi"
+ },
+ "K11": {
+  "baslik": "Morfometrik özellikler",
+  "metin": "Özellikler bölütleme maskelerinden ölçülür: çekirdek ve hücre alanı (görüntüye göre göreli), göreli çekirdek çevresi, yuvarlaklık (1'e yakın değer daha yuvarlak), çekirdek doluluğu ve renk (doygunluk, parlaklık). Değerler vaka medyanıdır; alt tip referansları yalnız eğitim gruplarından hesaplanır. Alt tiplerin dağılımları birbiriyle örtüşür.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "morfometri, morphometric features, N:C oranı, çekirdek alanı, yuvarlaklık, roundness, ölçüm"
+ },
+ "K12": {
+  "baslik": "Akut ve kronik lösemi",
+  "metin": "Akut lösemilerde (ALL, AML) olgunlaşmamış blastlar artar ve hastalık hızlı seyreder. Kronik lösemilerde (KLL, KML) daha olgun hücreler birikir ve seyir daha yavaştır.",
+  "kaynak": "Khoury JD ve ark. WHO 2022 (5. baskı) miyeloid neoplaziler. Leukemia 2022;36:1703–1719; Alaggio R ve ark. WHO 2022 (5. baskı) lenfoid neoplaziler. Leukemia 2022;36:1720–1748",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "akut kronik farkı, acute vs chronic, olgunlaşmamış hücre, hızlı ilerleme"
+ },
+ "K13": {
+  "baslik": "Lenfoid ve miyeloid köken",
+  "metin": "Lenfoid lösemiler (ALL, KLL) lenfosit serisinden, miyeloid lösemiler (AML, KML) granülosit ve monosit serisinden köken alır. Köken en güvenilir şekilde akım sitometrisiyle belirlenir.",
+  "kaynak": "Khoury JD ve ark. WHO 2022 (5. baskı) miyeloid neoplaziler. Leukemia 2022;36:1703–1719; Alaggio R ve ark. WHO 2022 (5. baskı) lenfoid neoplaziler. Leukemia 2022;36:1720–1748",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "lenfoid miyeloid farkı, lymphoid vs myeloid, hücre soyu, lineage"
+ },
+ "K14": {
+  "baslik": "KML veri sınırı",
+  "metin": "LEUKAI veri setinde KML yalnızca 3 arşive ve 3 bağımsız hasta grubuna dayanır. Bu nedenle KML olasılıkları ve KML ile ilgili kararlar diğer sınıflara göre daha az güvenilirdir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "KML sınırlılığı, CML limitation, az KML vakası, düşük duyarlılık"
+ },
+ "K15": {
+  "baslik": "Sağlıklı/lösemi ayrımı yapılmaz",
+  "metin": "LEUKAI sağlıklı ve lösemi ayrımı yapmaz. Denemede sağlıklı ve lösemi görüntüleri farklı kaynaklardan geldiği için model hücre yerine arka plana dayanıyordu; yalnız arka planla bile ayırabiliyordu. Bu nedenle sistem, görüntünün lösemi hastasına ait olduğunu varsayar.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "sağlıklı birey, healthy control, normal kan, lösemi var mı yok mu ayrımı yapmaz"
+ },
+ "K16": {
+  "baslik": "Karar destek, tanı değil",
+  "metin": "LEUKAI bir araştırma prototipidir ve tanı koymaz. Çıktılar hekimin değerlendirmesine yardımcı olan destekleyici bulgulardır. Rapor hekim gözden geçirip onaylamadan kullanılmaz. Hasta kimliği saklanmaz (KVKK).",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "karar destek sistemi, decision support, tanı koymaz, not a diagnosis, hekim kararı"
+ },
+ "K17": {
+  "baslik": "Akut promiyelositik lösemi (APL)",
+  "metin": "AML'nin PML::RARA füzyonuyla tanımlanan özel bir alt tipidir. Anormal promiyelositlerde çok sayıda iri granül ve demet halinde Auer çubukları (faggot hücreleri) görülebilir. Yaygın damar içi pıhtılaşma (DIC) ve ağır kanama riski nedeniyle tıbbi acildir; şüphe edildiği anda hematolog tarafından ATRA tedavisine başlanması önerilir. LEUKAI APL'yi ayrıca tanımaz; APL şüphesinde hemen hekime bildirilmelidir.",
+  "kaynak": "Avvisati G. Newly Diagnosed APL (PMC3248341); StatPearls, Acute Promyelocytic Leukemia (2023)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "APL, akut promiyelositik lösemi, promiyelosit, PML-RARA, DIC, kanama, acil"
+ },
+ "K18": {
+  "baslik": "Auer çubukları",
+  "metin": "Auer çubukları, azurofilik granüllerin birleşmesiyle oluşan iğne şeklinde sitoplazmik yapılardır. Miyeloid blastlara özgüdür ve AML lehine bir bulgudur; ALL'de görülmez. APL'de demet halinde bulunabilir (faggot hücreleri).",
+  "kaynak": "StatPearls, Acute Promyelocytic Leukemia (2023); UPMC patoloji vaka arşivi",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "Auer çubuğu, Auer rod, miyeloblast içinde çubuk, AML bulgusu"
+ },
+ "K19": {
+  "baslik": "Smudge (Gumprecht) hücreleri",
+  "metin": "Yayma hazırlanırken parçalanmış lenfositlerin kalıntılarıdır. KLL'de sık görülür, ancak tek başına tanı koydurmaz. Smudge hücre oranının yüksek olması daha yavaş seyirle ilişkilendirilmiştir.",
+  "kaynak": "Hallek M ve ark. iwCLL 2018 kılavuzu. Blood 2018;131(25):2745–2760; Nowakowski GS ve ark. J Clin Oncol 2009;27(11):1844–1849",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "smudge hücre, Gumprecht gölgesi, parçalanmış lenfosit, ezilmiş hücre, KLL bulgusu"
+ },
+ "K20": {
+  "baslik": "KLL immünfenotipi",
+  "metin": "KLL hücreleri tipik olarak CD5, CD19 ve CD23 pozitiftir; CD20 ve yüzey immünoglobulini zayıf eksprese edilir. Klonalite, kappa ya da lambda hafif zincirlerinden yalnız birinin bulunmasıyla (hafif zincir kısıtlılığı) akım sitometrisinde gösterilir.",
+  "kaynak": "Hallek M ve ark. iwCLL 2018 kılavuzu. Blood 2018;131(25):2745–2760; BMJ Best Practice, CLL",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "KLL immünfenotipi, CLL immunophenotype, CD5, CD19, CD23, zayıf yüzey immünoglobulin"
+ },
+ "K21": {
+  "baslik": "Akım sitometrisiyle köken belirleme",
+  "metin": "Miyeloid köken için MPO ya da birden çok miyeloid/monositik belirteç (CD13, CD33, CD117, CD14, CD64 gibi) aranır. B kökeni için güçlü CD19 ile birlikte CD79a, sitoplazmik CD22 ya da CD10; T kökeni için sitoplazmik ya da yüzey CD3 kullanılır. CD34 ve TdT olgunlaşmamış (blast) hücreleri gösterir.",
+  "kaynak": "WHO soy belirleme ölçütleri (PMC2776262); akut lösemi akım sitometrisi tablosu (PMC8649174)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "akım sitometrisi, flow cytometry, CD belirteçleri, köken tayini, immünfenotipleme"
+ },
+ "K22": {
+  "baslik": "Manuel blast sayımı",
+  "metin": "WHO önerisine göre blast yüzdesi, Wright-Giemsa ya da May-Grünwald-Giemsa boyalı yaymalarda periferik kanda 200 hücrelik, kemik iliğinde 500 hücrelik ayırıcı sayımla belirlenir. LEUKAI'nin olası blast oranı bu manuel sayımın yerine geçmez.",
+  "kaynak": "Vardiman JW ve ark. WHO sınıflaması revizyonu. Blood 2009 (blood-2009-03-209262)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "manuel sayım, manual differential, blast yüzdesi, hematolog sayımı, %20 eşiği"
+ },
+ "K23": {
+  "baslik": "Yayma boyaması ve renk ölçümleri",
+  "metin": "Kan yaymaları genellikle Giemsa, Wright, May-Grünwald-Giemsa ya da Leishman gibi Romanowsky tipi boyalarla boyanır. Boya, boyama süresi ve mikroskop ışığı farklı olduğunda aynı hücrenin rengi değişebilir. Bu nedenle LEUKAI'nin renk özellikleri farklı laboratuvarlar arasında doğrudan karşılaştırılmamalıdır.",
+  "kaynak": "NCBI Bookshelf NBK563148; LEUKAI proje deneyimi (renk normalizasyonu denemeleri)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "boyama, staining, Wright Giemsa, renk farkı, renk ölçümleri, colour"
+ },
+ "K24": {
+  "baslik": "Örnek bekletme ve artefaktlar",
+  "metin": "EDTA'lı kandan yayma, örnek alındıktan sonra birkaç saat içinde hazırlanmalıdır; güncel öneri 4 saattir. Bekleyen örneklerde çekirdek bozulması ve parçalanmış (smudge) çekirdekler, özellikle lenfositlerde artar. Bu artefaktlar bölütlemeyi ve hücre tipi tahminini olumsuz etkileyebilir.",
+  "kaynak": "Irding A ve ark. 2025, EDTA'nın lökosit morfolojisine zamana bağlı etkisi (PMC12426802)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "bekletme, örnek yaşı, storage artefact, EDTA, artefakt, hücre bozulması"
+ },
+ "K25": {
+  "baslik": "Nötrofil",
+  "metin": "En sık görülen lökosittir (lökositlerin yaklaşık %50–70'i). Çekirdeği 2–5 loblu (segmentli), sitoplazması ince ve soluk granüllüdür.",
+  "kaynak": "NCBI Bookshelf NBK563148; Indiana Univ. sanal histoloji notları",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "nötrofil, neutrophil, segmentli çekirdek, granülosit"
+ },
+ "K26": {
+  "baslik": "Lenfosit",
+  "metin": "Lökositlerin yaklaşık dörtte birini oluşturur. Küçük lenfositler eritrosit büyüklüğündedir; çekirdekleri yuvarlak ve koyu, sitoplazmaları ince bir halka şeklindedir. Bu yüzden normal lenfositlerde de N:C oranı yüksektir.",
+  "kaynak": "NCBI Bookshelf NBK563148",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "lenfosit, lymphocyte, küçük yuvarlak çekirdek, dar sitoplazma"
+ },
+ "K27": {
+  "baslik": "Monosit",
+  "metin": "En büyük lökosittir. Sitoplazması bol ve gri-mavidir, sıklıkla vakuol içerir; çekirdeği girintili ya da fasulye şeklindedir. Yaymada en sık karıştırılan iki hücre monosit ve lenfosittir.",
+  "kaynak": "NCBI Bookshelf NBK563148; Tallitsch RB, Blood (Pressbooks)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "monosit, monocyte, böbrek biçimli çekirdek, gri mavi sitoplazma"
+ },
+ "K28": {
+  "baslik": "Eozinofil ve bazofil",
+  "metin": "Eozinofilin çekirdeği genellikle iki loblu, sitoplazması iri kırmızı-pembe granüllüdür (lökositlerin yaklaşık %1–4'ü). Bazofil çok nadirdir; koyu mor granülleri çekirdeği örtebilir. KML'de bazofil ve eozinofil sayısı artabilir.",
+  "kaynak": "NCBI Bookshelf NBK563148; Tallitsch RB, Blood (Pressbooks)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "eozinofil, bazofil, eosinophil, basophil, granül, bazofili"
+ },
+ "K29": {
+  "baslik": "WHO 2022 ve ICC 2022",
+  "metin": "2022'de iki ayrı sınıflama yayımlandı: WHO 5. baskı ve Uluslararası Konsensüs Sınıflaması (ICC). Genetik olarak tanımlanan AML'lerin çoğunda WHO 2022 blast eşiği aramaz; ICC ise %10 eşiğini kullanır. BCR::ABL1 füzyonlu AML'de iki sınıflama da %20 eşiğini korur.",
+  "kaynak": "Khoury JD ve ark. WHO 2022 (5. baskı) miyeloid neoplaziler. Leukemia 2022;36:1703–1719; Arber DA ve ark. International Consensus Classification (ICC) 2022. Blood 2022;140(11):1200–1228; CAP, WHO 2022 vs ICC",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "WHO 2022, ICC 2022, sınıflama, classification, güncel kılavuz"
+ },
+ "K30": {
+  "baslik": "LEUKAI sınıf bazında doğruluk",
+  "metin": "Hasta grubu dışarıda bırakılarak yapılan doğrulamada sınıf bazında doğru oranları: ALL 0,71, AML 0,61, KLL 0,80, KML 0,67. Akut/kronik ayrımında arşiv düzeyinde doğruluk 0,880'dir. KML değeri yalnız 3 arşive dayandığı için belirsizdir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "sınıf bazında doğruluk, per-class accuracy, duyarlılık, sensitivity, hangi alt tipte başarılı"
+ },
+ "K31": {
+  "baslik": "LEUKAI veri seti",
+  "metin": "Sınıflandırıcı 50 lösemi arşivi ve 37 bağımsız hasta grubuyla doğrulanmıştır. Arşiv sayıları: AML 18, KLL 15, ALL 14, KML 3. Dil modeli için arşivler hasta grubuna göre eğitim (37 arşiv) ve test (13 arşiv) olarak ayrılmıştır; test arşivleri eğitimde kullanılmamıştır.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "veri seti, dataset, eğitim verisi, kaç hasta, 50 arşiv, training data"
+ },
+ "K32": {
+  "baslik": "LEUKAI işlem hattı",
+  "metin": "Görüntüler parçalara bölünür ve YOLO ile beyaz kan hücreleri bulunur; yinelenen ve düşük güvenli tespitler atılır. Dolinomo modeli çekirdek ve sitoplazmayı bölütler. DinoBloom-S özelliklerinden lojistik regresyonla alt tip olasılıkları hesaplanır. Ölçümler ve kurallar dil modeline metin olarak verilir; dil modeli yerel olarak rapor yazar.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "işlem hattı, pipeline, adımlar, tespit bölütleme sınıflandırma, YOLO, DinoBloom"
+ },
+ "K33": {
+  "baslik": "Hücre tipi modelinin hataları",
+  "metin": "Sağlıklı hücrelerde hücre tipi modelinin doğruluğu tipe göre değişir: nötrofil 0,959, lenfosit 0,822, monosit 0,810, eozinofil 0,571. Griye çevirme eozinofil granüllerinin rengini kaybettirdiği için eozinofil doğruluğu düşüktür.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "hücre tipi modelinin hataları, misclassification, karışıklık, confusion"
+ },
+ "K34": {
+  "baslik": "Hekim onayı ve kayıt",
+  "metin": "LEUKAI'de laboratuvar teknisyeni görüntüleri yükler, hekim kanıtları inceleyip raporu kabul eder, düzeltir ya da başka bir alt tip seçer ve imzalar. Yalnız imzalanmış rapor PDF olarak alınabilir. Tüm işlemler değiştirilemeyen bir denetim kaydına (audit log) yazılır.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "hekim onayı, approval, rapor onaylama, kayıt, denetim"
+ },
+ "K35": {
+  "baslik": "Grad-CAM",
+  "metin": "Grad-CAM, bir derin öğrenme modelinin kararında görüntünün hangi bölgelerinin etkili olduğunu ısı haritası olarak gösterir. LEUKAI'de ısı haritası özgün görüntünün yanında gösterilir, üstüne bindirilmez. Isı haritası modelin nereye baktığını gösterir; kararın doğru olduğunu kanıtlamaz.",
+  "kaynak": "Selvaraju RR ve ark. Grad-CAM. ICCV 2017",
+  "tur": "leukai",
+  "durum": "yöntem açıklaması; LEUKAI'ye eklenecek",
+  "anahtar": "Grad-CAM, ısı haritası, heatmap, dikkat haritası"
+ },
+ "K36": {
+  "baslik": "Bland-Altman analizi",
+  "metin": "İki ölçüm yönteminin uyumunu değerlendirir: iki yöntem arasındaki farklar, ortalamalarına karşı çizilir ve ortalama fark ile uyum sınırları (ortalama fark ± 1,96 standart sapma) hesaplanır. LEUKAI'de otomatik bölütleme ölçümleri, elle çizilmiş maskelerden ölçülen değerlerle bu yöntemle karşılaştırılır.",
+  "kaynak": "Bland JM, Altman DG. Lancet 1986;1(8476):307–310",
+  "tur": "leukai",
+  "durum": "yöntem açıklaması; LEUKAI'ye eklenecek",
+  "anahtar": "Bland-Altman, uyum analizi, agreement, manuel ve otomatik sayım karşılaştırması"
+ },
+ "K37": {
+  "baslik": "Kalite kapısı",
+  "metin": "YOLO tespitleri 0,20 güven eşiğinden geçmeli; yinelenen kutular atılır ve her hücre, kutusunun 2,5 katı büyüklüğünde kırpılır. Elenen kutu oranı %60'ı geçerse vaka yeniden görüntü için laboratuvara geri gönderilir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "kalite kapısı, quality gate, elenen kutu, düşük skor, neden elendi, hücre neden elendi, çıkarılan hücre, reddedilen kutu"
+ },
+ "K38": {
+  "baslik": "Olasılık ile kesinlik farkı",
+  "metin": "Raporda verilen alt tip olasılıkları modelin göreli tercihini gösterir ve toplamları 1'dir. Yüksek olasılık, kararın doğru olduğu anlamına gelmez; güvenilirlik için güven bandındaki gözlenen doğruluğa bakılmalıdır. Olasılıklar birbirine yakınsa sonuç belirsizdir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "olasılık, probability, kesinlik değildir, certainty, yüksek olasılık ne demek"
+ },
+ "K39": {
+  "baslik": "Integrated Gradients ile hücre içi dikkat",
+  "metin": "Integrated Gradients, siyah bir taban görüntüden asıl hücre görüntüsüne giden yol boyunca gradyanları toplayarak her pikselin model skoruna katkısını hesaplar. LEUKAI'de bu katkılar Dolinomo maskesiyle çekirdek, sitoplazma ve arka plan paylarına bölünür. Arka plan kırpmanın büyük bölümünü kapladığı için ham pay alana bölünür: pay/alan oranı (yoğunluk) 1'den büyükse o bölgeye piksel başına ortalamadan fazla bakılmıştır. Siyah taban parlak arka plan piksellerine yüksek katkı verebilir; bu yüzden yoğunluk ham paydan daha anlamlıdır. Bu bir dikkat göstergesidir, doğruluk kanıtı değildir.",
+  "kaynak": "Sundararajan M, Taly A, Yan Q. Axiomatic Attribution for Deep Networks. ICML 2017",
+  "tur": "leukai",
+  "durum": "yöntem açıklaması; LEUKAI'de uygulandı",
+  "anahtar": "Integrated Gradients, hücre içi dikkat, model nereye baktı, çekirdek mi sitoplazma mı"
+ },
+ "K40": {
+  "baslik": "Hücre katkı payı",
+  "metin": "LEUKAI'nin sınıflandırıcısı vakadaki tüm hücrelerin DinoBloom-S özniteliklerinin ortalamasını kullanır ve doğrusal bir modeldir. Bu yüzden her hücrenin karara katkısı yaklaşık değil, tam olarak hesaplanır. Raporda bir sınıf lehine en çok katkı veren hücreler, görüntü numarası ve konumuyla (H12, görüntü 3, sol üst gibi) verilir. Katkı payı, saklanan hücreler arasındaki olumlu katkının bu hücrelerden gelen oranıdır.",
+  "kaynak": "LEUKAI proje yöntemi (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI yöntemi; doğrulandı",
+  "anahtar": "hücre katkısı, cell contribution, kararı etkileyen hücreler, en etkili hücre"
+ },
+ "K41": {
+  "baslik": "Lösemide belirtiler ve tam kan sayımı",
+  "metin": "Belirtiler özgül değildir: ateş, halsizlik, kilo kaybı, kemik ağrısı, kolay morarma veya kanama. Anemiye bağlı nefes darlığı ve solukluk, trombositopeniye bağlı kanama görülebilir. Tam kan sayımında genellikle lökositoz ile birlikte diğer hücre serilerinde artış veya azalma bulunur. Lösemiden şüphelenilen hasta vakit kaybetmeden hematoloğa yönlendirilmelidir; tanı kemik iliği veya periferik kan incelemesiyle doğrulanır.",
+  "kaynak": "Davis AS ve ark. Leukemia: An Overview for Primary Care. Am Fam Physician 2014;89(9):731–738; StatPearls, Leukemia (NBK560490, 2023)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "belirtiler, symptoms, tam kan sayımı, hemogram, CBC, anemi, trombositopeni, yorgunluk"
+ },
+ "K42": {
+  "baslik": "Lösemi tiplerinin yaşa göre dağılımı",
+  "metin": "Çocuk ve ergenlerde lösemilerin yaklaşık dörtte üçü ALL'dir ve ALL en sık 2–5 yaş arasında görülür. Yetişkinlerde akut lösemilerin yaklaşık %80'i AML'dir. KLL ileri yaş hastalığıdır (ortalama tanı yaşı yaklaşık 70) ve çocuklarda son derece nadirdir; Batı ülkelerinde en sık lösemi tipidir. KML esas olarak yetişkin hastalığıdır. Yaş tek başına tip belirlemez; LEUKAI yaş bilgisini kullanmaz.",
+  "kaynak": "American Cancer Society, Key Statistics for Childhood Leukemia (2025); Davis AS ve ark. Am Fam Physician 2014;89(9):731–738; MSD Manual Professional, Chronic Lymphocytic Leukemia (2026)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "yaş dağılımı, age, çocuk, erişkin, yaşlı, epidemiyoloji"
+ },
+ "K43": {
+  "baslik": "Lösemi risk etkenleri",
+  "metin": "Genetik risk etkenleri arasında Down ve Klinefelter sendromları, ataksi telanjiektazi, Bloom sendromu ve Fanconi anemisi gibi telomer hastalıkları vardır. Çevresel etkenler: iyonize radyasyon ve radyoterapi, benzen maruziyeti, sigara, daha önce alkilleyici ajan veya topoizomeraz II inhibitörü kemoterapisi; HTLV-1 ve Epstein-Barr virüsü gibi enfeksiyonlar da ilişkilendirilmiştir. Hastaların çoğunda belirlenebilir bir neden bulunmaz.",
+  "kaynak": "StatPearls, Leukemia (NBK560490, 2023); AMBOSS, Acute leukemia",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "risk faktörü, risk factor, neden olur, kalıtım, genetik yatkınlık, radyasyon, benzen"
+ },
+ "K44": {
+  "baslik": "Philadelphia kromozomu ve BCR::ABL1",
+  "metin": "KML hastalarının %95'ten fazlasında 9 ve 22. kromozomların uzun kolları arasındaki karşılıklı translokasyon (Philadelphia kromozomu) bulunur. Bu translokasyon BCR::ABL1 füzyon genini oluşturur; gen, tirozin kinaz etkinliği olan anormal bir protein üretir. KML kronik, hızlanmış ve blastik evrelerden geçebilir; blast krizinin yaklaşık üçte ikisi miyeloid, kalanı çoğunlukla B soyundan lenfoiddir. Tanıda dalak büyüklüğü en sık fizik muayene bulgusudur. BCR::ABL1 periferik kanda FISH veya RT-PCR ile gösterilir; görüntüden belirlenemez.",
+  "kaynak": "NCI PDQ, Chronic Myeloid Leukemia Treatment – Health Professional Version (2025); NCI PDQ, Childhood CML Treatment",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "Philadelphia kromozomu, BCR::ABL1, t(9;22), Ph pozitif"
+ },
+ "K45": {
+  "baslik": "Lökemoid reaksiyon ile KML ayrımı",
+  "metin": "Lökemoid reaksiyon, enfeksiyon, inflamasyon veya stres gibi bir nedene bağlı belirgin lökositozdur (genellikle 50×10⁹/L üzeri) ve olgun nötrofil öncülleri görülebilir. KML'den farklı olarak lökosit alkalen fosfataz (LAP) skoru normal veya yüksektir, hemoglobin çoğu zaman normaldir ve BCR::ABL1 negatiftir; altta yatan neden tedavi edilince düzelir. KML'de LAP skoru düşüktür ve bazofili sıktır; 8 haftadan uzun süren bazofili miyeloproliferatif hastalık açısından şüphe uyandırır. Kesin ayrım genetik testle yapılır.",
+  "kaynak": "StatPearls, Leukocytosis ve Basophilia (NBK535365); PMC7151933 Tablo 26.5 (Leukemoid reaction vs CML)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "lökemoid reaksiyon, leukemoid reaction, enfeksiyon, reaktif nötrofili, KML ayırıcı tanı"
+ },
+ "K46": {
+  "baslik": "KLL'de evreleme ve tedavi zamanı",
+  "metin": "KLL periferik kanda mutlak lenfositozun 5×10⁹/L üzerinde bulunmasıyla düşünülür ve akım sitometrisiyle doğrulanır. Evrelemede Rai ve Binet sistemleri kullanılır. Erken evrede belirtisi olmayan hastalar tedavisiz izlenebilir; tedavi belirtiler veya hızlı ilerleme (örneğin 6 aydan kısa lenfosit ikiye katlanma süresi) olduğunda başlanır. Günümüzde BTK ve BCL-2 inhibitörleri gibi hedefe yönelik ilaçlar tedavinin temelidir. Hastaların %2–10'unda agresif lenfomaya dönüşüm (Richter dönüşümü) görülebilir.",
+  "kaynak": "Hallek M ve ark. iwCLL 2018 kılavuzu. Blood 2018;131(25):2745–2760; MSD Manual Professional, Chronic Lymphocytic Leukemia (2026); BMJ Best Practice, CLL management approach",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "Rai, Binet, evreleme, staging, KLL tedavi zamanı, izle ve bekle"
+ },
+ "K47": {
+  "baslik": "AML tedavisinin genel çerçevesi",
+  "metin": "AML tedavisi genellikle iki ana aşamadan oluşur: remisyon indüksiyonu ve konsolidasyon; bazı hastalarda idame eklenir. Genç ve yoğun tedaviye uygun hastalarda indüksiyonda sıklıkla sitarabin ile bir antrasiklinin birlikte verildiği '7+3' şeması kullanılır. İleri yaştaki veya eşlik eden hastalığı olanlarda daha hafif şemalar tercih edilebilir; yüksek riskli hastalıkta kök hücre nakli düşünülür. APL farklı tedavi edilir. Tedavi kararı yalnızca hematoloğa aittir; LEUKAI tedavi önermez.",
+  "kaynak": "American Cancer Society, Typical Treatment of AML (Except APL); Vanderbilt VIM Book, Acute Leukemia; StatPearls, Acute Myeloid Leukemia (NBK568718)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "AML tedavisi, AML treatment, indüksiyon, kemoterapi, kök hücre nakli"
+ },
+ "K48": {
+  "baslik": "ALL tedavisinin genel çerçevesi",
+  "metin": "ALL'nin ana tedavisi kemoterapidir ve aşamalar halinde uygulanır: indüksiyon, konsolidasyon (yoğunlaştırma), ara idame veya geç yoğunlaştırma ve ağızdan verilen idame tedavisi. Çocuklarda tedavinin tamamı genellikle 2–3 yıl sürer. Tedavi kararı ve ilaç seçimi yalnızca hematoloğa aittir; LEUKAI tedavi önermez.",
+  "kaynak": "Leukemia & Lymphoma Society, ALL Treatment – Chemotherapy; NYU Langone, Chemotherapy for Leukemia in Children",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "ALL tedavisi, ALL treatment, kemoterapi protokolü, idame"
+ },
+ "K49": {
+  "baslik": "KML tedavisinin genel çerçevesi",
+  "metin": "KML'de ana tedavi BCR::ABL1 proteinini hedefleyen tirozin kinaz inhibitörleridir (TKİ). TKİ'ye direnç gelişen veya ileri evredeki (hızlanmış ya da blastik) bazı hastalarda allojenik kök hücre nakli düşünülür. TKİ döneminde hızlanmış evrenin prognostik önemi azalmıştır. Tedavi kararı yalnızca hematoloğa aittir; LEUKAI tedavi önermez.",
+  "kaynak": "NCI PDQ, Chronic Myeloid Leukemia Treatment – Health Professional Version (2025); NCI PDQ, Childhood CML Treatment; AMBOSS, Chronic myeloid leukemia",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "KML tedavisi, CML treatment, tirozin kinaz inhibitörü, TKI, imatinib"
+ },
+ "K50": {
+  "baslik": "LEUKAI tedavi ve prognoz bildirmez",
+  "metin": "LEUKAI yalnızca periferik yayma görüntülerinden alt tip olasılığı ve morfolojik bulgu üretir. Tedavi, ilaç, doz veya yaşam süresi tahmini vermez; bu konulardaki kartlar yalnızca genel bilgi içindir. Bu kararlar hastanın klinik bulguları, genetik test sonuçları ve hematoloğun değerlendirmesiyle verilir.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "tedavi önermez, prognoz bildirmez, no treatment advice"
+ },
+ "K51": {
+  "baslik": "Akut lösemilerin seyri ve tedavinin yan etkileri",
+  "metin": "Akut lösemiler (ALL ve AML) tedavi edilmezse genellikle hızla kötüleşir: lösemi hücreleri kemik iliğinde sağlıklı kan hücrelerinin yerini aldığı için kansızlık, kolay kanama ve sık enfeksiyon görülür; bu nedenle ciddi hastalıklardır ve hızla tedavi gerektirir. Kronik lösemiler (KLL, KML) çoğunlukla daha yavaş seyreder. Kemoterapi lösemi hücreleriyle birlikte sağlıklı hücreleri de etkilediği için yan etkilere yol açabilir: enfeksiyon riskinde artış, kansızlık ve yorgunluk, kolay kanama, saç dökülmesi, bulantı ve ağız yaraları. Yan etkilerin çoğu geçicidir ve tedavi bitince azalır; bazıları uzun süren ya da yıllar sonra ortaya çıkan geç etkiler olabilir. Yan etkiler kişiden kişiye değişir; kişisel risk ve sonuç hematologla konuşulmalıdır.",
+  "kaynak": "NCI PDQ, Childhood Acute Lymphoblastic Leukemia Treatment – Patient Version; MedlinePlus, Acute Lymphocytic Leukemia; Leukemia & Lymphoma Society, ALL side effects; Cancer Research UK, Short term side effects of treatment for ALL",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "akut lösemi seyri, yan etkiler, side effects, kemoterapi komplikasyonları, enfeksiyon riski"
+ },
+ "K52": {
+  "baslik": "ALL'nin seyri ve tedavisinin yan etkileri",
+  "metin": "ALL akut bir lösemidir ve tedavi edilmezse genellikle hızla kötüleşir. Lösemi hücreleri kemik iliğinde sağlıklı hücrelerin yerini aldığı için kansızlık, kolay kanama ve enfeksiyon görülür; hastalık beyin-omurilik gibi kan dışındaki bölgelere de yayılabilir. Tedavide en sık yan etkiler kan sayımlarının düşmesi ve buna bağlı enfeksiyon riskidir. Steroidler kan şekerini yükseltebilir; asparaginaz alerjik reaksiyon, karaciğer sorunları, pankreas iltihabı (pankreatit) ve pıhtılaşma sorunlarına yol açabilir; vinkristin sinirleri etkileyerek uyuşma ve kabızlık yapabilir. Yan etkilerin çoğu tedavi bitince düzelir; çocuklarda öğrenme ve bellek gibi uzun dönem etkiler ve ikincil kanser riski için izlem sürer.",
+  "kaynak": "NCI PDQ, Childhood Acute Lymphoblastic Leukemia Treatment – Patient Version; Leukemia & Lymphoma Society, ALL Side Effects; Blood Cancer UK, ALL side effects; Harvard Health, Acute lymphoblastic leukemia (ALL) in children; Schmiegelow K ve ark. Lancet Oncol 2016 (ALL tedavi toksisiteleri)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "ALL seyri, ALL prognozu, ALL yan etkileri"
+ },
+ "K53": {
+  "baslik": "AML'nin seyri ve tedavisinin yan etkileri",
+  "metin": "AML yetişkinlerde en sık görülen akut lösemidir; tedavi edilmezse genellikle hızla kötüleşir ve hayatı tehdit edebilir. Belirtiler çoğu zaman günler ya da birkaç hafta içinde ortaya çıkar. Tedavide kullanılan yoğun kombine kemoterapi kan sayımlarını uzun süre düşürür: ateş ve ciddi enfeksiyon riski, kansızlık ve yorgunluk, burun ve diş eti kanaması gibi kanamalar sık görülür; bulantı, ağız yaraları ve saç dökülmesi de olabilir. Kök hücre nakli yapılan hastalarda kronik yorgunluk ve graft-versus-host hastalığına bağlı uzun dönem etkiler görülebilir; bu riskler tedavinin türüne, dozuna ve hastanın yaşına göre değişir.",
+  "kaynak": "NCI PDQ, Adult Acute Myeloid Leukemia Treatment – Patient ve Health Professional Version; Harvard Health, Acute myeloid leukemia (AML); UCSF Health, Acute myeloid leukemia; Leukemia & Lymphoma Society, AML in Adults: In Detail (2025)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "AML seyri, AML prognozu, AML yan etkileri, nüks"
+ },
+ "K54": {
+  "baslik": "KLL'nin seyri ve tedavisinin yan etkileri",
+  "metin": "KLL çoğunlukla yavaş seyreden bir lösemidir. Erken evrede ve belirtisi olmayan hastalarda hemen tedavi yerine düzenli kan testleriyle yakın izlem (izle ve bekle) standart yaklaşımdır. Tedavide kullanılan BTK inhibitörleri ishal, baş ağrısı, yorgunluk ve enfeksiyona; ayrıca kanama, yüksek tansiyon ve atriyal fibrilasyon gibi kalp ritim bozukluklarına yol açabilir ve genellikle hastalık ilerleyene ya da yan etki dayanılmaz olana kadar sürekli kullanılır. Venetoklaks başlangıcında tümör lizis sendromu riski nedeniyle yakın izlem gerekir; nötropeni ve enfeksiyon da görülebilir. Bu yan etkilerin çoğu erken fark edilip dozla yönetilebilir.",
+  "kaynak": "ASCO Educational Book, Current Perspectives on Therapy for CLL (EDBK_279099); ASCO Post 2024, Cardiovascular risk in patients with CLL; Fischer K, Al-Sawaf O, Hallek M. Hematology ASH Educ Program 2020 (venetoklaks ve tümör lizis); Karger 2025, BTKi ile ilişkili kardiyovasküler yan etkiler",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "KLL seyri, KLL prognozu, yavaş ilerleme, KLL ciddiyeti, KLL yan etkileri"
+ },
+ "K55": {
+  "baslik": "KML'nin seyri ve tedavisinin yan etkileri",
+  "metin": "KML kronik fazda genellikle yavaş seyreder ve tirozin kinaz inhibitörleri (TKİ) sayesinde kronik fazdaki hastaların çoğunda yaşam süresi genel topluma yakındır. Tedavi ağızdan alınan ilaçla yıllarca, bazen süresiz devam eder; herkes ilacı kalıcı olarak bırakamaz. TKİ'lerin sık yan etkileri yorgunluk, sıvı tutulması (ödem), kas krampları, eklem ağrısı, döküntü, bulantı, ishal, baş ağrısı ve karaciğer değerlerinde bozulmadır; hastaların çoğu bunları tedaviyi bırakmadan yönetebilir. Daha seyrek ama ciddi yan etkiler kan sayımlarında düşüş ve akciğer ya da kalp çevresinde sıvı birikmesidir (plevral efüzyon).",
+  "kaynak": "Leukemia & Lymphoma Society, CML Side Effects; Blood Cancer UK, CML treatment side effects; Oehler VG, Berman E, Huang IJ. Haematologica 2026 (TKİ yan etkileri ve doz yönetimi); Sasaki K ve ark. Cancer Med 2018 (TKİ semptom yükü)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "KML seyri, KML prognozu, yaşam süresi, kronik faz, blastik kriz"
+ },
+ "K56": {
+  "baslik": "Akut lösemi şüphesinde ilk tanısal değerlendirme",
+  "metin": "CAP ve ASH kılavuzuna göre patolog yakın tarihli tam kan sayımı ve lökosit formülünü gözden geçirmeli ve periferik yaymayı değerlendirmelidir. Akut lösemi şüphesi olan her hastada taze kemik iliği aspiratı alınmalı; bir kısmı morfoloji yaymaları için, bir kısmı akım sitometrisi ve genetik testler için kullanılmalıdır. Akım sitometrisi paneli AML (APL dahil), T-ALL, B-ALL ve soyu belirsiz akut lösemiyi ayırabilecek genişlikte olmalıdır. Akım sitometrisi veya moleküler inceleme, sonradan ölçülebilir kalıntı hastalığın (MRD) izlenmesine olanak verecek kapsamda planlanmalıdır.",
+  "kaynak": "Arber DA ve ark. Initial Diagnostic Workup of Acute Leukemia: Guideline From the College of American Pathologists and the American Society of Hematology. Arch Pathol Lab Med 2017;141:1342–1393; ASCO endorsement",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "akut lösemi şüphesi, ilk değerlendirme, ilk tetkikler, initial workup, periferik yayma"
+ },
+ "K57": {
+  "baslik": "ALL şüphesinde istenecek ileri testler",
+  "metin": "B-ALL blastları tipik olarak CD19, sitoplazmik CD79a, CD22 ve çoğu zaman CD10 ve TdT eksprese eder, miyeloperoksidaz (MPO) negatiftir. T-ALL'de belirleyici belirteç sitoplazmik ya da yüzey CD3'tür; CD7, CD5, CD2 ve TdT sıklıkla pozitiftir. Erişkin B-ALL'de BCR::ABL1 (Philadelphia kromozomu) mutlaka araştırılmalıdır; KMT2A yeniden düzenlenmeleri de test edilebilir. Sonuçlar tedavi planını ve MRD izlemini belirlediği için tanıda karyotip ve FISH ile birlikte değerlendirilir.",
+  "kaynak": "Arber DA ve ark. CAP/ASH Initial Diagnostic Workup of Acute Leukemia, Arch Pathol Lab Med 2017; Döhner H ve ark. Blood 2017;129:424 (Tablo 3, soy belirteçleri); Indian J Med Paediatr Oncol 2023;44:474 (BCP-ALL immünfenotipi)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "ALL ileri testler, immünfenotip, BCR-ABL1, sitogenetik, ALL workup"
+ },
+ "K58": {
+  "baslik": "AML şüphesinde istenecek ileri testler",
+  "metin": "AML'de MPO pozitifliği ya da birden çok miyeloid/monositik belirteç (CD13, CD33, CD117, CD14, CD64 gibi) beklenir; sitoplazmik CD3 ve CD19 negatiftir, CD34 ve CD117 sıklıkla pozitiftir. ELN 2022 tanıda karyotip ile birlikte NPM1, CEBPA, FLT3, RUNX1, TP53 ve ASXL1 gibi gen mutasyonlarının ve PML::RARA, CBFB::MYH11, RUNX1::RUNX1T1 ve BCR::ABL1 füzyonlarının araştırılmasını önerir. NPM1 ve FLT3 sonuçlarının yoğun tedaviye uygun hastalarda 48–72 saat içinde elde edilmesi hedeflenir. Örneğin PML::RARA, CBFB::MYH11, RUNX1::RUNX1T1 ve FLT3-ITD olmadan NPM1 mutasyonu ELN 2022'de olumlu risk grubundadır; TP53 ve karmaşık karyotip olumsuz risktir.",
+  "kaynak": "Döhner H ve ark. Diagnosis and management of AML in adults: 2022 recommendations from an international expert panel on behalf of the ELN. Blood 2022;140:1345–1377; Döhner H ve ark. Blood 2017;129:424; MSD Manual Professional, AML genetik risk sınıflaması",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "AML ileri testler, genetik testler, FLT3, NPM1, karyotip, AML workup"
+ },
+ "K59": {
+  "baslik": "KLL'de ayırıcı akım sitometrisi ve prognostik testler",
+  "metin": "Tipik KLL immünfenotipi CD5+, CD19+, CD23+, CD200+, CD10−, zayıf CD20 ve tek hafif zincir kısıtlı zayıf yüzey immünoglobulinidir; siklin D1 negatiftir. ERIC önerisinde en az CD19, CD5, CD23, CD20, kappa ve lambda çalışılmalı; ayırıcı tanı için CD43, CD79b, CD81, CD200, CD10 ve ROR1 eklenebilir. CD200 ve CD23 pozitifliği KLL'yi mantle hücreli lenfomadan ayırmada yardımcıdır. Tedavi seçimini ve prognozu etkilediği için TP53 durumu ve IGHV mutasyon durumu incelenir.",
+  "kaynak": "Rawstron AC ve ark. Cytometry B 2018 (ERIC/ESCCA KLL akım sitometrisi konsensusu); Hematology Am Soc Hematol Educ Program 2021 (ERIC önerilen belirteçler); BMJ Best Practice, Chronic lymphocytic leukaemia – Investigations",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "KLL prognostik testler, IGHV, TP53, del(17p), FISH, KLL flow paneli"
+ },
+ "K60": {
+  "baslik": "Hiperlökositoz ve lökostaz (acil durum)",
+  "metin": "Hiperlökositoz akut lösemide lökosit sayısının 100×10⁹/L (100.000/µL) üzerinde olmasıdır ve tanınmazsa yüksek erken ölüm riskiyle ilişkilidir. Lökostaz, çok yüksek blast sayısına bağlı doku perfüzyonu bozulmasıyla (özellikle akciğer ve merkezi sinir sistemi bulguları) giden tıbbi bir acildir; en sık AML'de ve KML blast krizinde görülür. KLL'de lökosit sayısı çok yüksek olsa da olgun lenfositler küçük ve esnek olduğundan lökostaz nadirdir. Yönetimde sıvı dengesi, tümör lizis sendromunun önlenmesi ve blast sayısının hızla azaltılması yer alır; karar hematoloğa aittir.",
+  "kaynak": "Hyperleukocytosis and leukostasis: management of a medical emergency. Expert Rev Hematol 2017;10:147–154; ACEP Critical Care, Hyperleukocytosis and Leukostasis (2025); WikEM, Leukostasis and hyperleukocytosis",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "hiperlökositoz, lökostaz, çok yüksek lökosit, acil, hyperleukocytosis"
+ },
+ "K61": {
+  "baslik": "Reaktif lenfositoz ile malign lenfositoz ayrımı",
+  "metin": "Reaktif lenfositozda (ör. Epstein-Barr virüsüne bağlı enfeksiyöz mononükleoz) lenfositler boyut, sitoplazma ve çekirdek şekli bakımından heterojendir; bazıları ilk bakışta korkutucu görünebilir ama yaymada geniş bir morfoloji yelpazesi vardır. Malign lenfositoz ise tekdüze (monomorf) bir hücre topluluğuyla karakterizedir; tekdüzelik maligniteyi düşündüren ana özelliktir. Bu nedenle tek tek hücrelere değil yaymadaki çok sayıda lenfosite birlikte bakılmalıdır. Blast varlığı akut lösemi açısından endişe vericidir ve kemik iliği incelemesi gerektirebilir; kesin ayrım akım sitometrisiyle yapılır.",
+  "kaynak": "CAP TODAY, Lymphocytosis: distinguishing benign from malignant (Bradley KT); University of Alberta MLS Collection, Infectious Mononucleosis/Reactive Lymphocytes; PubMed 24750674 (lökositoz değerlendirmesi)",
+  "tur": "tibbi",
+  "durum": "web kaynağıyla karşılaştırıldı; hoca/hekim kontrolü bekliyor",
+  "anahtar": "reaktif lenfositoz, reactive lymphocytosis, viral enfeksiyon, malign lenfositoz, KLL ayırıcı tanı"
+ },
+ "K62": {
+  "baslik": "Benzer arşiv vakaları ile karşılaştırma",
+  "metin": "LEUKAI, sorulan vakanın 11 morfometrik özelliğini (N:C oranı, çekirdek ve hücre alanı, renk ölçümleri, olası blast oranı gibi) arşivdeki gerçek etiketli vakalarla standartlaştırılmış uzaklıkla karşılaştırır ve en yakın vakaları gösterir. Her benzer vaka için gerçek tanı ve modelin o vakada doğru olup olmadığı verilir; benzer vakalarda model sık yanıldıysa bu vakadaki öneriye de temkinle bakılmalıdır. Klinisyenlerle yapılan çalışmalarda benzer vakaların gösterilmesi, modelin çıktısını anlamaya yardımcı bir açıklama türü olarak istenmiştir. Benzerlik yalnız görüntüden çıkan ölçümlere dayanır; klinik bilgi ve genetik test içermez.",
+  "kaynak": "LEUKAI proje sonuçları (bu çalışma); Tonekaboni S ve ark. What Clinicians Want: Contextualizing Explainable Machine Learning for Clinical End Use. MLHC 2019 (arXiv:1905.05134)",
+  "tur": "leukai",
+  "durum": "LEUKAI çıktısından; doğrulandı",
+  "anahtar": "benzer vakalar, similar cases, arşiv karşılaştırma, compare cases"
+ }
+}

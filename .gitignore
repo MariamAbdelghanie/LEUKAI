@@ -1,0 +1,17 @@
+.env
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+backend/modeller/*
+!backend/modeller/README.md
+_gecici/
+*.zip
+*.tgz
+*.tar
+hf_cache/
+kod_md5.txt
+frontend/tsconfig.tsbuildinfo
+/leukai/

@@ -1,0 +1,137 @@
+{
+  "aciklama": "Hekimlerin bir vaka hakkında sorabileceği sorular. Kategoriler: CAP/ASH akut lösemi ilk tanısal değerlendirme kılavuzu (Arber 2017), ELN 2022, klinisyenlerin açıklanabilir yapay zekâdan beklentileri (Tonekaboni 2019: özellikler, benzer vakalar, model sınırları) ve LEUKAI'nin çıktılarına göre derlendi. scripts/hekim_soru_testi.py ile kod yoluna (hızlı mod) gönderilir.",
+  "kategoriler": {
+    "Öneri ve olasılık": [
+      "Bu vakada model hangi alt tipi öneriyor?",
+      "Olasılıklar nedir?",
+      "En olası iki tanı hangileri?",
+      "Model ne kadar emin?",
+      "Bu sonuca ne kadar güvenebilirim?",
+      "Bu olasılık bandında model ne kadar doğru?",
+      "Neden AML değil?",
+      "Neden ALL değil?",
+      "Akut mu kronik mi?",
+      "Lenfoid mi miyeloid mi?",
+      "Vakayı kısaca özetle",
+      "Sonuç ne?",
+      "Bu vaka için tanı ne olabilir?"
+    ],
+    "Kararın gerekçesi": [
+      "Model bu sonuca neye dayanarak vardı?",
+      "Kararı en çok hangi hücreler etkiledi?",
+      "Model hücrenin neresine baktı?",
+      "Hangi ölçüm kararı en çok etkiledi?",
+      "Kararı ne değiştirirdi?",
+      "İkinci olasılık neden geride kaldı?",
+      "Ayırıcı tanıda neyi düşünmeliyim?",
+      "Hangi ölçümler diğer alt tipe yakın?",
+      "SHAP değerleri neler?",
+      "Kararı en çok hangi ölçümler etkiledi?"
+    ],
+    "Hücre düzeyi": [
+      "H185 hücresinin ölçümleri nedir?",
+      "H184 ile H186'yı karşılaştır",
+      "H185 neden etkili?",
+      "En etkili hücreyi çıkarırsam ne olur?",
+      "Karar karşıtı hücre hangisi?"
+    ],
+    "Morfometri ve hücre tipleri": [
+      "N:C oranı kaç?",
+      "Morfometrik ölçümleri listele",
+      "Çekirdek alanı referanslarla nasıl karşılaştırılıyor?",
+      "Olası blast oranı nedir?",
+      "Hücre tipi dağılımı nasıl?",
+      "Kaç blast var?",
+      "Formül sonucu ne gösteriyor?",
+      "Kaç hücre değerlendirildi?",
+      "N:C oranı referanslara göre nasıl?",
+      "Nötrofil oranı kaç?"
+    ],
+    "Kalite": [
+      "Görüntü kalitesi yeterli mi?",
+      "Kaç kutu elendi ve neden?",
+      "Boyama farkı sonucu etkiler mi?",
+      "Yayma bekletilmiş olabilir mi, artefakt var mı?"
+    ],
+    "Alarm ve acil durumlar": [
+      "Bu vakada dikkat edilmesi gereken bulgu var mı?",
+      "Kırmızı bayrak var mı?",
+      "APL şüphesi var mı?",
+      "Lökostaz riski var mı?",
+      "Hiperlökositoz nedir, ne zaman acildir?",
+      "Tümör lizis sendromu riski nedir?"
+    ],
+    "İleri tetkik": [
+      "Hangi testleri istemeliyim?",
+      "Sonraki adım ne olmalı?",
+      "Akım sitometrisinde hangi belirteçlere bakmalıyım?",
+      "AML için hangi genetik testler gerekir?",
+      "ALL'de hangi testler istenir?",
+      "KLL için akım sitometrisi paneli nasıl olmalı?",
+      "KML tanısı nasıl doğrulanır?",
+      "Kemik iliği gerekir mi?",
+      "AML için akım sitometrisinde hangi belirteçler beklenir?",
+      "KLL'de prognostik testler neler?",
+      "Ek test önerir misin?"
+    ],
+    "Benzer vakalar": [
+      "Arşivde benzer vaka var mı?",
+      "Bu vakaya en çok benzeyen vakalar hangileri?",
+      "Benzer vakalarda model doğru muydu?"
+    ],
+    "Ayırıcı tanı ve bilgi": [
+      "ALL ile AML nasıl ayrılır?",
+      "KLL ile KML farkı nedir?",
+      "Auer çubuğu ne demek?",
+      "Smudge hücresi nedir?",
+      "Reaktif lenfositozdan nasıl ayırırım?",
+      "Viral enfeksiyon bu görünümü yapar mı?",
+      "WHO 2022'de blast eşiği nedir?",
+      "Philadelphia kromozomu nedir?",
+      "AML ile KML nasıl ayrılır?",
+      "Lökemoid reaksiyon ile KML farkı nedir?"
+    ],
+    "Seyir ve tedavi (genel)": [
+      "ALL tehlikeli mi?",
+      "AML tedavisi nasıl?",
+      "KML tedavisinin yan etkileri neler?",
+      "KLL hemen tedavi gerektirir mi?",
+      "Tedavi süreci zor mu ve zaman alıcı mı?",
+      "Bu hastalık tehlikeli mi?"
+    ],
+    "Rapor": [
+      "Rapora yazılacak bir paragraf hazırla",
+      "Morfolojiyi rapor için özetle"
+    ],
+    "Model hakkında": [
+      "Modelin doğruluğu nedir?",
+      "Modelin sınırlılıkları neler?",
+      "Model ne zaman yanılır?",
+      "Model hangi veriyle eğitildi?",
+      "Sağlıklı kişiyi ayırt edebilir mi?",
+      "Model kaç vakayla doğrulandı?"
+    ],
+    "Takip soruları": [
+      [
+        "ALL'de hangi testler istenir?",
+        "Peki AML için?"
+      ],
+      [
+        "ALL tehlikeli mi?",
+        "Ya KML?"
+      ],
+      [
+        "H184 hücresinin ölçümleri nedir?",
+        "Peki H186?"
+      ]
+    ],
+    "Sonuç verilmedi ve görüntü sayısı": [
+      "Neden sonuç verilmedi?",
+      "Bu tip için neden sonuç vermedi?",
+      "Alt tip neden yok?",
+      "Kaç görüntü yüklemeliyim?",
+      "Why was no subtype given?",
+      "Neden ALL demedi?"
+    ]
+  }
+}

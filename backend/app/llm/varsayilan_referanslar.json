@@ -1,0 +1,145 @@
+{
+ "_not": "Kaggle LEUKAI_LLM_VERI çıktısındaki referanslar (eğitim grupları, 3 basamak). Gerçek dosya modeller/uygulama_referanslar.json varsa o kullanılır.",
+ "referanslar": {
+  "nc": {
+   "ALL": 0.729,
+   "AML": 0.655,
+   "CLL": 0.688,
+   "CML": 0.561
+  },
+  "cek_alan": {
+   "ALL": 0.08,
+   "AML": 0.068,
+   "CLL": 0.072,
+   "CML": 0.064
+  },
+  "huc_alan": {
+   "ALL": 0.11,
+   "AML": 0.108,
+   "CLL": 0.104,
+   "CML": 0.112
+  },
+  "cek_cevre": {
+   "ALL": 1.098,
+   "AML": 1.058,
+   "CLL": 1.031,
+   "CML": 1.069
+  },
+  "cek_yuvar": {
+   "ALL": 0.803,
+   "AML": 0.776,
+   "CLL": 0.829,
+   "CML": 0.741
+  },
+  "huc_yuvar": {
+   "ALL": 0.829,
+   "AML": 0.835,
+   "CLL": 0.843,
+   "CML": 0.815
+  },
+  "cek_dolu": {
+   "ALL": 0.971,
+   "AML": 0.963,
+   "CLL": 0.982,
+   "CML": 0.953
+  },
+  "cek_S": {
+   "ALL": 0.57,
+   "AML": 0.506,
+   "CLL": 0.52,
+   "CML": 0.511
+  },
+  "cek_V": {
+   "ALL": 0.555,
+   "AML": 0.513,
+   "CLL": 0.486,
+   "CML": 0.655
+  },
+  "sit_V": {
+   "ALL": 0.6,
+   "AML": 0.624,
+   "CLL": 0.599,
+   "CML": 0.702
+  },
+  "blast_or": {
+   "ALL": 0.554,
+   "AML": 0.512,
+   "CLL": 0.268,
+   "CML": 0.314
+  }
+ },
+ "ozellikler": [
+  [
+   "nc",
+   "N:C oranı"
+  ],
+  [
+   "cek_alan",
+   "çekirdek alanı"
+  ],
+  [
+   "huc_alan",
+   "hücre alanı"
+  ],
+  [
+   "cek_cevre",
+   "göreli çekirdek çevresi"
+  ],
+  [
+   "cek_yuvar",
+   "çekirdek yuvarlaklığı"
+  ],
+  [
+   "huc_yuvar",
+   "hücre yuvarlaklığı"
+  ],
+  [
+   "cek_dolu",
+   "çekirdek doluluğu"
+  ],
+  [
+   "cek_S",
+   "çekirdek renk doygunluğu"
+  ],
+  [
+   "cek_V",
+   "çekirdek parlaklığı"
+  ],
+  [
+   "sit_V",
+   "sitoplazma parlaklığı"
+  ],
+  [
+   "blast_or",
+   "olası blast oranı"
+  ]
+ ],
+ "min_tipli": 15,
+ "tipler": [
+  "BLAST",
+  "OLGUNLASMAMIS",
+  "LY",
+  "MO",
+  "NEU",
+  "EO",
+  "BA",
+  "DIGER"
+ ],
+ "tip_tr": {
+  "BLAST": "blast benzeri",
+  "OLGUNLASMAMIS": "olgunlaşmamış",
+  "LY": "lenfosit",
+  "MO": "monosit",
+  "NEU": "nötrofil",
+  "EO": "eozinofil",
+  "BA": "bazofil",
+  "DIGER": "diğer"
+ },
+ "sinif_ad": {
+  "ALL": "akut lenfoblastik lösemi (ALL)",
+  "AML": "akut miyeloid lösemi (AML)",
+  "CLL": "kronik lenfositik lösemi (KLL)",
+  "CML": "kronik miyeloid lösemi (KML)"
+ },
+ "sistem_istemi": "Sen LEUKAI karar destek sisteminin rapor asistanısın. Yalnızca verilen sayıları kullan, yeni sayı üretme. Tanı koyma; sonucu destekleyici bulgu olarak yorumla. Önce akut/kronik, sonra lenfoid/miyeloid, sonra alt tip düzeyini değerlendir. Yanıtı şu JSON biçiminde ver: {\"alt_tip\": \"ALL|AML|CLL|CML\" ya da null, \"akut_kronik\": \"Akut|Kronik\" ya da null, \"lenfoid_miyeloid\": \"Lenfoid|Miyeloid\" ya da null, \"yorum\": \"Türkçe kısa yorum\"}"
+}

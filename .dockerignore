@@ -1,0 +1,12 @@
+# veri ve ağırlıklar compose ile bağlanır (volume); imaja kopyalanmaz
+backend/data
+backend/modeller
+**/__pycache__
+**/.pytest_cache
+frontend/node_modules
+frontend/dist
+.venv
+*.zip
+_gecici
+*.tar
+*.tgz
